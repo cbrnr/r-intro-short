@@ -253,7 +253,7 @@ rep(0, 90)
 ```
 
 ::: {.callout-tip}
-Now we can finally solve the mystery of `[1]` that we see in front of every output: this number in square brackets corresponds to the index (the position in the vector) of the element right next to it. In the example, this means that the first `0` in the first line corresponds to index 1, whereas the first `0` in the second line corresponds to index 59 (the fifty-ninth element in the vector). This is convenient to determine indexes in long vectors without having to count from the first element.
+Now we can finally solve the mystery of `[1]` that we see in front of every output: this number in square brackets corresponds to the index (the position in the vector) of the element right next to it. In the example, this means that the first `0` in the first line corresponds to index 1, whereas the first `0` in the second line corresponds to index 59 (the fifty-ninth element in the vector) in this document – the exact number depends on the width of your console. This is convenient to determine indexes in long vectors without having to count from the first element.
 :::
 
 The following lines show some additional usage examples of the `rep()` function:
