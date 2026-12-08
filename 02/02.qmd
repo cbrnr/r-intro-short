@@ -158,6 +158,17 @@ The command `setwd("path/to/working/directory")` sets the working directory to t
 In summary, it is important to set the working directory to the desired location before sourcing an R script. In addition, do not include any `setwd` commands in your script, because this prevents other people from running the script (mainly because in general they will not have the same directories on their computers that you have). It is the user's responsibility to set the working directory correctly before running a script.
 
 
+### Projects
+
+RStudio offers a convenient alternative to setting the working directory manually: *projects*. A project is simply a directory containing an additional file with the extension `.Rproj`. When you open this file (or select the project in RStudio), RStudio starts a fresh R session and *automatically* sets the working directory to the project directory – so you never have to set it yourself.
+
+You can create a new project with "File" – "New Project..." (you can either create a new directory or turn an existing directory into a project). Afterwards, store all files belonging to the analysis (scripts, data, figures) in this directory, and use relative paths (such as `"data.csv"` or `"data/data.csv"`) to refer to these files in your scripts. The name of the currently active project is shown in the top right corner of the RStudio window, which also lets you quickly switch between projects.
+
+:::{.callout-tip}
+Using projects is the easiest way to keep your analyses organized and reproducible. In addition, if you share a project directory with other people, they can run your scripts without having to adjust any paths.
+:::
+
+
 ### Workspace or environment
 
 All manually created objects such as data and variables (more on that later) in the current R session are called *workspace* or *environment*. The following command lists all objects in the current environment:
@@ -325,6 +336,8 @@ mean(trim=0.25, x=numbers)
 - [Learning Statistics With R](https://learningstatisticswithr.com/)
 - [R for Data Science](https://r4ds.hadley.nz)
 - [Advanced R](https://adv-r.hadley.nz/)
+- [ggplot2: Elegant Graphics for Data Analysis](https://ggplot2-book.org/)
+- [R Graphics Cookbook](https://r-graphics.org/)
 
 
 ### Tutorials and documentation
@@ -332,15 +345,14 @@ mean(trim=0.25, x=numbers)
 - [learnr](https://rstudio.github.io/learnr/)
 - [RStudio Education](https://education.rstudio.com/learn/beginner/)
 - [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html)
-- [Quick-R](http://www.statmethods.net/)
-- [R Documentation](http://www.rdocumentation.org/)
-- [Rtips](http://pj.freefaculty.org/R/Rtips.html)
+- [R Documentation](https://www.rdocumentation.org/)
+- [Rtips](https://pj.freefaculty.org/R/Rtips.html)
 - [Cookbook for R](http://www.cookbook-r.com/)
 
 
 ### Online courses
 
-- [Statistics and R](https://www.edx.org/course/statistics-and-r)
+- [Statistics and R](https://www.edx.org/learn/r-programming/harvard-university-statistics-and-r)
 - [R Programming](https://www.coursera.org/learn/r-programming)
 - [Statistics with R Specialization](https://www.coursera.org/specializations/statistics)
 - [Mastering Software Development in R](https://www.coursera.org/specializations/r)
@@ -375,3 +387,78 @@ mean(trim=0.25, x=numbers)
    - How many required arguments do we need to pass when calling the function?
    - How many optional arguments does the function have?
    - What does the function call `sum()` (no arguments) do (compare with the function call `mean()`)?
+
+
+## Solutions
+
+Try to solve the exercises on your own before you take a look at the solutions (click on an exercise to show its solution). Note that there are usually multiple ways to solve an exercise.
+
+:::{.callout-note collapse="true" title="Exercise 1"}
+You can install the packages in the *Packages* tab ("Install") or with the following command:
+
+```r
+install.packages(c("readr", "Hmisc", "psych"))
+```
+
+The *Packages* tab lists the version of each installed package. Alternatively, you can use `packageVersion()`:
+
+```r
+packageVersion("readr")
+packageVersion("Hmisc")
+packageVersion("psych")
+```
+
+To uninstall a package, click on the gray "X" icon next to the package in the *Packages* tab, or use `remove.packages()` (e.g., `remove.packages("Hmisc")`).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 2"}
+```r
+help(help)
+?help
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 3"}
+```r
+?`+`
+help(`+`)
+```
+
+The help page "Arithmetic Operators" describes all arithmetic operators (`+`, `-`, `*`, `/`, `^`, `%%`, and `%/%`).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 4"}
+The script `my_first_script.R` could look like this:
+
+```r
+# Exercise 4
+
+library(psych)
+
+m = (45 + 66 + 37 + 54 + 17 + 22) / 6
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 5"}
+```{r}
+mean(1, 2, 3)
+```
+
+The function only uses the first argument `x` (which is just the number `1`) to compute the mean. The second and third arguments are matched to the parameters `trim` and `na.rm`, respectively (see `?mean`). We need to pass the numbers as a *single* vector instead:
+
+```{r}
+mean(c(1, 2, 3))
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 6"}
+- The function does not have any required arguments – the parameter `...` can also be empty.
+- There is one optional argument `na.rm` (with a default value of `FALSE`). Strictly speaking, `...` can be used to pass an arbitrary number of additional (optional) arguments.
+- Calling `sum()` without arguments returns 0 (the sum of nothing is zero), whereas calling `mean()` without arguments throws an error, because the required argument `x` is missing:
+
+```{r}
+#| error: true
+sum()
+mean()
+```
+:::
