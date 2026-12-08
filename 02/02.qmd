@@ -151,7 +151,24 @@ The command `setwd("path/to/working/directory")` sets the working directory to t
 2. Navigate to the desired directory in the *Files* pane and click on "More" – "Set As Working Directory".
 3. In the editor, right-click on the name tab of an open script and select "Set Working Directory".
 
-In summary, it is important to set the working directory to the desired location before sourcing an R script. In addition, do not include any `setwd` commands in your script, because this prevents other people from running the script (mainly because in general they will not have the same directories on their computers that you have). It is the user's responsibility to set the working directory correctly before running a script.
+In summary, it is important to set the working directory to the desired location before sourcing an R script. However, do not include any `setwd()` commands in your script! To see why, imagine that Anna writes the following script on her Windows computer:
+
+```r
+setwd("C:/Users/anna/Documents/thesis")
+library(readr)
+df = read_csv("data/survey.csv")
+```
+
+The script works perfectly on her computer. Now she sends the `thesis` directory (containing the script and the data) to her colleague Ben, who uses a Mac and saves it in his home directory. When Ben runs the script, it fails immediately in the very first line:
+
+```
+Error in setwd("C:/Users/anna/Documents/thesis") :
+  cannot change working directory
+```
+
+Ben's computer does not have a directory called `C:/Users/anna/Documents/thesis` (it does not even have a `C:` drive), so he has to edit the script before he can run it. The same thing happens to Anna herself if she moves the directory to a different location or gets a new computer.
+
+Without the `setwd()` line, the script runs on any computer: Ben only needs to set the working directory to his copy of the `thesis` directory, and the relative path `data/survey.csv` then refers to the correct file. Therefore, it is the user's responsibility to set the working directory correctly before running a script (or even better, to use a project as described in the next section).
 
 
 ### Projects
