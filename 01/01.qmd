@@ -66,7 +66,7 @@ ggplot(data.frame(x, y), aes(x=x, y=y)) +
 
 The [official R website](https://www.r-project.org/) is a great resource for everything related to R. In particular, you can download an R installer for your platform of choice ("Download" – "CRAN" at the top of the left column). The actual download is hidden beneath a cascade of links, but eventually you will arrive at the installer for the selected platform. Download and install it (leave all settings at their defaults), and after a couple of seconds you have a working R installation on your computer. Note that it is usually a good idea to always use the latest version of R (4.6.2 at the time of writing this document), so you might want to check the R website for updates once in a while.
 
-R is modular and consists of a core programming language and an optional basic integrated development environment (IDE). This basic IDE is only included on Windows and macOS (on Linux, R runs in the terminal by default). Although this IDE is perfectly fine, most people prefer a more powerful alternative called [RStudio](https://posit.co/download/rstudio-desktop/). Therefore, after installing R, you should head to the RStudio website and download and install the latest RStudio version (2026.11.1 at the time of writing).
+R itself is just the programming language. On Windows and macOS, it also comes with a simple graphical user interface (on Linux, R runs in the terminal). While this interface works perfectly fine, most people prefer [RStudio](https://posit.co/download/rstudio-desktop/), a much more powerful integrated development environment (IDE) for R. So after installing R, head to the RStudio website and install the latest version of RStudio as well (2026.11.1 at the time of writing).
 
 
 ## First steps
