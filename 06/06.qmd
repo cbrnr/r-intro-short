@@ -2,7 +2,7 @@
 title: "6 – Descriptive statistics"
 subtitle: "Introduction to R"
 author: "Clemens Brunner"
-date: 2025-12-15
+date: 2026-12-22
 format:
   html:
     page-layout: full
@@ -99,7 +99,7 @@ For factors, the summary includes the levels and the number of cases per level.
 summary(df)
 ```
 
-The `summary()` function also works for other column types and often provides a useful short description. Noteably, it reports the number of missing values per column (if any).
+The `summary()` function also works for other column types and often provides a useful short description. Notably, it reports the number of missing values per column (if any).
 
 
 ### The `describe()` function
@@ -257,11 +257,11 @@ In this example, the null hypothesis of variance equality of the variable `confo
     - What is the median of the global active power `Global_active_power`?
     - How many missing values are there in total and per column?
 
-2. The `palmerpenguins` package contains the tibble `penguins` with measurements of physical characteristics of three penguin species (Adélie, Chinstrap, and Gentoo). Activate the package and answer the following questions with suitable R commands:
+2. The built-in data frame `penguins` (available since R 4.5) contains measurements of physical characteristics of three penguin species (Adélie, Chinstrap, and Gentoo). Answer the following questions with suitable R commands:
 
     - How many rows and columns does the `penguins` dataset have?
     - The columns `species`, `island`, and `sex` are factors – how many levels do they each have?
-    - Calculate descriptive statistics separately for the three penguin species! What are the mean values of the columns `bill_length_mm`, `bill_depth_mm`, and `flipper_length_mm` for the three species?
+    - Calculate descriptive statistics separately for the three penguin species! What are the mean values of the columns `bill_len`, `bill_dep`, and `flipper_len` for the three species?
     - Are there missing values in the data? If so, how many are there in total and per column?
 
 3. The dataset `mtcars` contains various characteristics of 32 cars.
@@ -270,6 +270,6 @@ In this example, the null hypothesis of variance equality of the variable `confo
     - Check if the data in the column `mpg` is normally distributed.
     - Check for variance homogeneity of the data in the column `mpg` for the three groups defined by the column `cyl`.
 
-4. Load the dataset [`lecturer.dat`](lecturer.dat) and calculate the means of all numerical columns grouped by the column `job` using the `by()` function. Why does this calculation not work when passing the `mean` function as an argument to `by()`?
+4. Load the dataset [`lecturer.csv`](lecturer.csv) and calculate the means of all numerical columns grouped by the column `job` using the `by()` function. Why does this calculation not work when passing the `mean` function as an argument to `by()`?
 
 5. Generate a vector with 5001 standard normally distributed random numbers using the `rnorm()` function and check if this vector is normally distributed. Use the Shapiro-Wilk test for this purpose. How do you interpret the result?
