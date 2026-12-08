@@ -95,7 +95,7 @@ Absolute counts are often hard to interpret if we don't know the total number of
 prop.table(table(penguins$species))
 ```
 
-Almost 44% of the penguins in the data set are Adélie penguins.
+About 44% of the penguins in the data set are Adélie penguins.
 
 
 ## Statistics for entire data frames
@@ -256,6 +256,10 @@ leveneTest(Moore$conformity, Moore$fcategory)
 ```
 
 In this example, the null hypothesis of variance equality of the variable `conformity` across the groups in `fcategory` cannot be rejected, as the *p*-value (here denoted as `Pr(>F)`) is very large.
+
+:::{.callout-note}
+Strictly speaking, `leveneTest()` computes the Brown–Forsythe variant of Levene's test by default, which uses deviations from the group *medians* (and is more robust). The original Levene's test uses deviations from the group *means*, which you get with the argument `center=mean`.
+:::
 
 
 ## Exercises

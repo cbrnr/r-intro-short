@@ -270,7 +270,7 @@ airquality |>
 ```
 
 :::{.callout-important}
-As always, watch out for missing values! In this example, `mean(Ozone)` without `na.rm=TRUE` would return `NA` for most months, because the `Ozone` column contains missing values.
+As always, watch out for missing values! In this example, `mean(Ozone)` without `na.rm=TRUE` would return `NA` for all months, because the `Ozone` column contains missing values in every month.
 :::
 
 :::{.callout-tip}

@@ -128,7 +128,7 @@ This example also demonstrates an essential principle of `ggplot2`: a plot is co
 
 ## Boxplots
 
-Another way to visualize the distribution of values is `geom_boxplot()`. A boxplot shows the median, the [interquartile range (IQR)](https://en.wikipedia.org/wiki/Interquartile_range), as well as the minimum and maximum (plus any outliers) of the data:
+Another way to visualize the distribution of values is `geom_boxplot()`. A boxplot shows the median (the line inside the box) and the [interquartile range (IQR)](https://en.wikipedia.org/wiki/Interquartile_range) (the box itself). The whiskers extend to the most extreme values within 1.5 times the IQR from the box, and points beyond the whiskers are shown individually as outliers:
 
 ```{r}
 ggplot(airquality, aes(y=Temp)) +
@@ -149,17 +149,17 @@ The `Month` column is numeric, but we want to use it as a *grouping variable* he
 
 ### Showing raw data
 
-Summary statistics such as the mean, median, or standard deviation always hide some information. For example, a bar chart showing only the monthly means would not be very informative – we could see neither how many data points there are nor how much they vary. In general, you should therefore always show the *raw data* in addition to any summaries. This is what `geom_jitter()` is for – it shifts data points by a small random amount horizontally, so that they do not overlap exactly:
+Summary statistics such as the mean, median, or standard deviation always hide some information. For example, a bar chart showing only the monthly means would not be very informative – we could see neither how many data points there are nor how much they vary. In general, you should therefore always show the *raw data* in addition to any summaries. This is what `geom_jitter()` is for – it shifts data points by a small random amount, so that they do not overlap exactly:
 
 ```{r}
 #| warning: false
 set.seed(1)
 ggplot(airquality, aes(x=factor(Month), y=Ozone)) +
     geom_boxplot(outlier.shape=NA) +
-    geom_jitter(width=0.15, alpha=0.3)
+    geom_jitter(width=0.15, height=0, alpha=0.3)
 ```
 
-Now we can see the actual data points in addition to the summary statistics (median, IQR, etc.). The `width` argument controls how much the points can be shifted horizontally. The argument `outlier.shape=NA` hides the outliers of the boxplot – these are already shown as raw data and would otherwise be drawn twice. To make the random displacements reproducible, we initialized the random number generator with `set.seed(1)`.
+Now we can see the actual data points in addition to the summary statistics (median, IQR, etc.). The `width` argument controls how much the points can be shifted horizontally. By default, `geom_jitter()` also shifts points vertically, which would change their values – we therefore disable vertical shifts with `height=0`. The argument `outlier.shape=NA` hides the outliers of the boxplot – these are already shown as raw data and would otherwise be drawn twice. To make the random displacements reproducible, we initialized the random number generator with `set.seed(1)`.
 
 :::{.callout-tip}
 The `alpha` argument controls the transparency of the points (1 means opaque, 0 means completely transparent). This is helpful when many points overlap, because we can then see where most data points are located.
@@ -429,18 +429,18 @@ Because `color` and `shape` both map to `species`, `ggplot2` combines them into 
 :::
 
 :::{.callout-note collapse="true" title="Exercise 3"}
-The data set contains the tooth length (`len`) of guinea pigs that received one of three doses of vitamin C (`dose`) with one of two delivery methods (`supp`). One possible visualization:
+The data set contains the length of odontoblasts (`len`, cells responsible for tooth growth) of guinea pigs that received one of three doses of vitamin C (`dose`) with one of two delivery methods (`supp`). One possible visualization:
 
 ```{r}
 set.seed(1)
 ggplot(ToothGrowth, aes(x=factor(dose), y=len)) +
     geom_boxplot(outlier.shape=NA) +
-    geom_jitter(width=0.15, alpha=0.5) +
+    geom_jitter(width=0.15, height=0, alpha=0.5) +
     facet_wrap(~supp) +
-    labs(x="Dose (mg/day)", y="Tooth length")
+    labs(x="Dose (mg/day)", y="Odontoblast length")
 ```
 
-Tooth length increases with the dose. For low and medium doses, orange juice (OJ) seems to be more effective than ascorbic acid (VC).
+Odontoblast length (and therefore tooth growth) increases with the dose. For low and medium doses, orange juice (OJ) seems to be more effective than ascorbic acid (VC).
 :::
 
 :::{.callout-note collapse="true" title="Exercise 4"}
@@ -448,7 +448,7 @@ Tooth length increases with the dose. For low and medium doses, orange juice (OJ
 set.seed(1)
 ggplot(mtcars, aes(x=factor(cyl), y=mpg)) +
     geom_boxplot(outlier.shape=NA) +
-    geom_jitter(width=0.15, alpha=0.5) +
+    geom_jitter(width=0.15, height=0, alpha=0.5) +
     labs(x="Number of cylinders", y="Miles per gallon")
 ```
 
@@ -489,7 +489,7 @@ airquality |>
 set.seed(1)
 ggplot(airquality, aes(x=factor(Month), y=Ozone)) +
     geom_boxplot(outlier.shape=NA) +
-    geom_jitter(width=0.15, alpha=0.3) +
+    geom_jitter(width=0.15, height=0, alpha=0.3) +
     labs(x="Month", y="Ozone (ppb)")
 ```
 
