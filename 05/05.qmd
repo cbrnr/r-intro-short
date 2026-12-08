@@ -103,7 +103,7 @@ df = read_delim("survey.csv")
 Alternatively, we could have used the wrapper function `read_csv()`, which assumes a comma as the column separator:
 
 ```r
-read_csv("survey.csv")
+df = read_csv("survey.csv")
 ```
 
 Let's look at the same data, but this time it is separated by tabs in a `.dat` file called [`survey.dat`](survey.dat). To read this file, we can either use the generic `read_delim()` function with automatic detection (or if that doesn't work, with `delim="\t"`, where `\t` represents the tab character) or directly use the specialized `read_tsv()` function:

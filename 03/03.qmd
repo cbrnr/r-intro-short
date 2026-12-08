@@ -270,6 +270,11 @@ rep(c(0, 1, 2), times=c(10, 10, 10))  # identical to each=10
 Random numbers are needed for many applications, for example to generate example data or to simulate experiments. The `rnorm()` function generates normally distributed random numbers; we specify the desired number of values and optionally the mean and standard deviation:
 
 ```{r}
+#| echo: false
+set.seed(42)  # for reproducibility
+```
+
+```{r}
 rnorm(5)  # 5 numbers from a standard normal distribution
 rnorm(5, mean=100, sd=15)
 ```

@@ -159,7 +159,7 @@ df
 ```
 
 ::: {.callout-note}
-Although `rownames()` works with data frames, renaming rows is rarely ever needed and should be avoided. The default row names (1, 2, 3, ...) are usually sufficient.
+Although `rownames()` works with data frames, renaming rows is rarely ever needed and should be avoided. The default row names (1, 2, 3, ...) are usually fine.
 :::
 
 
@@ -233,6 +233,7 @@ df[["patient"]]
 df[["height"]]
 ```
 
+::: {.callout-tip}
 Both notations return the same vector, but there are two subtle differences:
 
 1. With `[[`, we can also use a variable that contains the column name (e.g., `col = "height"` followed by `df[[col]]`), which is not possible with `$`.
@@ -244,6 +245,7 @@ df[["pat"]]  # no partial matching: returns NULL
 ```
 
 Many people therefore prefer `[[` in scripts and packages. In this course, we will use `$` because it is shorter and easier to read – just be aware of these differences.
+:::
 
 If we would like to access a subset of the data frame consisting of arbitrary rows and columns, we use indexing within square brackets. Similar to matrices, we need to provide both row and column indexes (separated by a comma). Omitting the row or column index implies that all elements in that dimension are implicitly selected. The following examples show how to grab entire rows of a data frame:
 
