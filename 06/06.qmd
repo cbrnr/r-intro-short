@@ -20,7 +20,7 @@ theme:
 
 ## Data wrangling with `dplyr`
 
-Preparing data for an analysis almost always involves the same steps: selecting rows and columns, computing new columns, and sorting. The `dplyr` package (part of the [Tidyverse](https://www.tidyverse.org/)) provides a small set of consistently designed functions for these tasks, which are often called *verbs*. They all follow the same pattern: the first argument is always a data frame, and each function returns a new data frame. This means that the original data frame always remains unchanged.
+Preparing data for an analysis almost always involves the same steps: selecting rows and columns, computing new columns, and sorting. The `dplyr` package (part of the [Tidyverse](https://www.tidyverse.org/)) provides a small set of consistently designed functions for these tasks, which are often called *verbs*. They all follow the same pattern: the first argument is always a data frame, and each function returns a new data frame. This means that the original data frame always remains unchanged. We start by activating the package:
 
 ```{r}
 library(dplyr)
@@ -295,72 +295,7 @@ airquality |>
 
 ## Reshaping data
 
-There are (at least) two different ways to represent the same data in a table, either in wide format or in long format. A wide data frame has a separate column for each variable. A long data frame has only one column that contains all values, and one or more columns with indicator variables that define the meaning of the values. The following table shows example data in wide format:
-
-| Person | Age | Weight | Height |
-|:-------|----:|-------:|-------:|
-| Bob    |  32 |     98 |    188 |
-| Al     |  24 |     61 |    176 |
-| Sue    |  64 |     87 |    174 |
-
-There are three value columns (`Age`, `Weight`, and `Height`), as well as a column that identifies the person (`Person`). The same data in long format looks like this (note that there is only one value column called `Value`):
-
-| Person | Variable | Value |
-|:-------|:---------|------:|
-| Bob    | Age      |    32 |
-| Bob    | Weight   |    98 |
-| Bob    | Height   |   188 |
-| Al     | Age      |    24 |
-| Al     | Weight   |    61 |
-| Al     | Height   |   176 |
-| Sue    | Age      |    64 |
-| Sue    | Weight   |    87 |
-| Sue    | Height   |   174 |
-
-Depending on the task, one format is more convenient than the other, so it is useful to know how to convert one representation into the other. The `tidyr` package (another Tidyverse package) includes the functions `pivot_longer()` and `pivot_wider()` for this purpose. First, let's create a data frame with the data from the previous example in wide format:
-
-```{r}
-(df = tibble(
-    Person=c("Bob", "Al", "Sue"),
-    Age=c(32, 24, 64),
-    Weight=c(98, 61, 87),
-    Height=c(188, 176, 174)
-))
-```
-
-We can convert this data frame to long format as follows:
-
-```{r}
-library(tidyr)
-
-(df_long = pivot_longer(
-    df,
-    Age:Height,
-    names_to="Variable",
-    values_to="Value"
-))
-```
-
-Here, we first pass the wide-format data (`df`), followed by a selection of the (value) columns that we want to convert to long format – in our example, these are the columns from `Age` to `Height` (exactly like in `select()`). Finally, we specify the desired name of the indicator column with `names_to` (`Variable`) and the name of the new value column with `values_to` (`Value`).
-
-Conversely, `pivot_wider()` splits a value column into multiple columns, i.e., it converts from long to wide format:
-
-```{r}
-(df_wide = pivot_wider(
-    df_long,
-    id_cols=Person,
-    names_from=Variable,
-    values_from=Value
-))
-```
-
-Here, we first specify the long-format data (`df_long`). Then we provide the column(s) that identify the individual cases with `id_cols` (`Person`), the indicator column that contains the new column names with `names_from` (`Variable`), and the column that contains the values with `values_from` (`Value`).
-
-Both functions can also handle much more complex cases – the documentation contains many examples.
-
-:::{.callout-note}
-The Tidyverse is based on a representation of data called "tidy", where each variable has its own column and each observation has its own row (more details can be found in [this article](https://www.jstatsoft.org/article/view/v059i10)). Whether a data set is "tidy" depends on what you consider a variable – this is why reshaping is often necessary. For example, if we wanted to plot age, weight, and height in separate panels (as we will see in chapter 8), the long format would be the right choice.
-:::
+Data can be organized in a *wide* format (e.g., one column per measurement time point) or in a *long* format (one column containing all values, plus a column indicating what each value means). Depending on the task, you might need to convert between these two representations. The Tidyverse package `tidyr` provides the functions `pivot_longer()` and `pivot_wider()` for this purpose – check out the [chapter on data tidying](https://r4ds.hadley.nz/data-tidy.html) in *R for Data Science* if you need to reshape your data.
 
 
 ## Exercises
@@ -383,14 +318,6 @@ The Tidyverse is based on a representation of data called "tidy", where each var
    :::
 
 5. Import the file [`survey.csv`](survey.csv) (see chapter 5) and convert the `program` column to a factor. Then compute the number of students as well as the means of the columns `study`, `sleep`, `coffee`, and `stress` separately for each study program. Sort the result in descending order by mean stress level.
-
-6. The `tidyr` package contains the data set `table2`. Create a new data frame from this data set, which contains the values in the columns `type` and `count` in two columns `cases` and `population`.
-
-7. The `tidyr` package also contains a data set `table4a`. Combine the two columns `1999` and `2000` into a value column named `count` and an indicator column named `year`.
-
-   :::{.callout-note}
-   The two column names must be enclosed in backticks (`` ` ``), because names starting with numbers would otherwise be interpreted as numbers by R, i.e., `` `1999` `` and `` `2000` ``.
-   :::
 
 
 ## Solutions
@@ -467,19 +394,5 @@ read_csv("survey.csv") |>
         stress=mean(stress)
     ) |>
     arrange(desc(stress))
-```
-:::
-
-:::{.callout-note collapse="true" title="Exercise 6"}
-```{r}
-table2
-pivot_wider(table2, names_from=type, values_from=count)
-```
-:::
-
-:::{.callout-note collapse="true" title="Exercise 7"}
-```{r}
-table4a
-pivot_longer(table4a, c(`1999`, `2000`), names_to="year", values_to="count")
 ```
 :::
