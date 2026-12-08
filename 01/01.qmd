@@ -22,7 +22,7 @@ theme:
 
 In this workshop, you will learn the basics of the statistical programming environment [R](https://www.r-project.org/). This is a course for beginners, so you do not need to be fluent in any other programming language or statistical software.
 
-We will start from scratch and learn how to set up a working R environment, including package management and related housekeeping tasks. Once you have installed R on your computer, we will dive into its basic data types and learn how they can represent common data structures. We will then discuss importing data from various file formats. Once our data is available in R, we will compute descriptive statistics, wrangle data into the shape we need, and create useful plots – essential steps in any data analysis pipeline. For data wrangling and plotting, we will use the popular [Tidyverse](https://www.tidyverse.org/) packages `dplyr` and `ggplot2`.
+We will start from scratch and learn how to set up a working R environment, including package management and related housekeeping tasks. Once you have installed R on your computer, we will dive into its basic data types and learn how they can represent common data structures. We will then discuss importing data from various file formats. Once our data is available in R, we will wrangle it into the shape we need, compute descriptive statistics, and create useful plots – essential steps in any data analysis pipeline. For data wrangling and plotting, we will use the popular [Tidyverse](https://www.tidyverse.org/) packages `dplyr` and `ggplot2`.
 
 Due to time constraints, we will not be able to cover more advanced topics in this course, but you will have a good understanding of the foundations of R. This knowledge will enable you to study more specific topics on your own. Specifically, we will *not* cover a lot of statistical topics, but I will point out some resources for additional reading. We will *not* cover advanced programming concepts in R either. In fact, we won't even discuss simple programming structures such as loops or functions, because these won't be useful until much later on (and frankly, you can do some pretty advanced data analysis in R without ever writing a single loop or function).
 
@@ -166,3 +166,55 @@ Bear in mind that decimal numbers use a *point* as a decimal separator and not a
    ```r
    2 * 1 * PI
    ```
+
+
+## Solutions
+
+Try to solve the exercises on your own before you take a look at the solutions (click on an exercise to show its solution). Note that there are usually multiple ways to solve an exercise.
+
+:::{.callout-note collapse="true" title="Exercise 1"}
+You can display the R version in the console:
+
+```{r}
+R.version.string
+```
+
+In RStudio, the RStudio version is listed in "Help" – "About RStudio" (and the R version is also shown at the top of the console when you start RStudio).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 2"}
+```{r}
+4 / 0.4
+4 %/% 0.4
+4 %% 0.4
+```
+
+Surprisingly, the integer result is 9 (and not 10), and the remainder is 0.4 (and not 0). The reason is that computers represent decimal numbers in binary format, and many decimal numbers such as 0.4 cannot be represented exactly. Internally, 0.4 is stored as a number very slightly larger than 0.4, so it fits only nine times into 4. This is not a problem specific to R, but affects all programming languages (see [here](https://0.30000000000000004.com/) for more details).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 3"}
+```{r}
+(11 + 27 + 15 + 10 + 33 + 18 + 25 + 22 + 39 + 11) / 10
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 4"}
+```{r}
+((5^5 - pi) * 19/3) / (sqrt(13) + 7^(2/3))
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 5"}
+R is case-sensitive, so `PI` is not the same as `pi`. Because there is no object called `PI`, R throws an error:
+
+```{r}
+#| error: true
+2 * 1 * PI
+```
+
+The correct code is:
+
+```{r}
+2 * 1 * pi
+```
+:::
