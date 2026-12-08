@@ -126,10 +126,6 @@ If a script uses functions from packages, it is necessary to activate all corres
 Never include `install.packages("package")` in your script, because you do not want to install the package every time you run the script! Instead, manually install all required packages either in the Package tab in RStudio or from the console.
 :::
 
-One final note: scripts should be saved with UTF-8 encoding, so that special characters (such as German umlauts) are displayed correctly on all computers. Recent versions of R and RStudio use UTF-8 by default on all platforms, but it doesn't hurt to check this setting (especially on Windows). Open "Tools" – "Global Options", navigate to "Code" – "Saving", and make sure that UTF-8 is selected in the field "Default text encoding" (you can change it by clicking on "Change..."):
-
-![](encoding.png)
-
 
 ### Working directory
 
