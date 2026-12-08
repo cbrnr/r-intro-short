@@ -293,11 +293,6 @@ airquality |>
 ```
 
 
-## Reshaping data
-
-Data can be organized in a *wide* format (e.g., one column per measurement time point) or in a *long* format (one column containing all values, plus a column indicating what each value means). Depending on the task, you might need to convert between these two representations. The Tidyverse package `tidyr` provides the functions `pivot_longer()` and `pivot_wider()` for this purpose – check out the [chapter on data tidying](https://r4ds.hadley.nz/data-tidy.html) in *R for Data Science* if you need to reshape your data.
-
-
 ## Exercises
 
 1. Create a new data frame called `mtcars1` from the built-in data frame `mtcars`, which only contains rows where the column `mpg` has values greater than 25. How many rows and columns do `mtcars` and `mtcars1` have?
