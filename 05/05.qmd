@@ -55,24 +55,26 @@ The key function in the `readr` package is `read_delim()`, which lets you adjust
 These "wrapper functions" are essentially just calling `read_delim()` with specific arguments under the hood.
 :::
 
-As an example, let's look at a text file called [`lecturer.csv`](lecturer.csv). If you don't know how the data in a text file is actually formatted, you can open its contents in the RStudio editor with the `file.show()` function (of course, you can also open the file with any text editor outside of R):
+As an example, let's look at a text file called [`survey.csv`](survey.csv), which contains (fictional) survey data from twelve university students: their name, birth date, study program, weekly study hours, nightly hours of sleep, cups of coffee per day, and a self-rated stress level (from 1 to 10). If you don't know how the data in a text file is actually formatted, you can open its contents in the RStudio editor with the `file.show()` function (of course, you can also open the file with any text editor outside of R):
 
 ```r
-file.show("lecturer.csv")
+file.show("survey.csv")
 ```
 
 ```
-name,birth_date,job,friends,alcohol,income,neurotic
-Ben,7/3/1977,1,5,10,20000,10
-Martin,5/24/1969,1,2,15,40000,17
-Andy,6/21/1973,1,0,20,35000,14
-Paul,7/16/1970,1,4,5,22000,13
-Graham,10/10/1949,1,1,30,50000,21
-Carina,11/5/1983,2,10,25,5000,7
-Karina,10/8/1987,2,12,20,100,13
-Doug,1/23/1989,2,15,16,3000,9
-Mark,5/20/1973,2,12,17,10000,14
-Zoe,11/12/1984,2,17,18,10,13
+name,birth_date,program,study,sleep,coffee,stress
+Lena,3/14/2001,1,12,7.5,2,6
+Jonas,11/2/1999,1,8,6.5,3,7
+Sara,7/23/2002,1,15,8,1,4
+Felix,1/30/2000,1,10,7,2,5
+Mia,9/5/2001,1,20,6,4,8
+Paul,5/17/1998,1,6,7.5,1,3
+Anna,12/9/2000,2,18,6,5,8
+Lukas,4/21/2002,2,22,5.5,6,9
+Emma,8/11/1999,2,14,7,3,6
+David,2/28/2001,2,25,5,7,9
+Clara,10/3/2000,2,16,6.5,4,7
+Tim,6/19/2002,2,11,7,2,5
 ```
 
 You can see that in this specific file, the columns are indeed separated by commas (so the `.csv` extension matches the content). The first row is a header row with column names, the remaining rows contain the actual data.
@@ -81,35 +83,35 @@ The `read_delim()` function usually recognizes the column separator automaticall
 
 ```{r}
 #| message: false
-read_delim("lecturer.csv")
+read_delim("survey.csv")
 ```
 
 If the automatic detection fails, or to be explicit (which is often safer and a good practice), you can pass the separator with the `delim` argument:
 
 ```{r}
 #| message: false
-read_delim("lecturer.csv", delim=",")
+read_delim("survey.csv", delim=",")
 ```
 
-The result (a tibble) looks correct – it has 10 rows and 7 columns with sensible data types in all columns. We can assign it directly to a variable to continue working with it:
+The result (a tibble) looks correct – it has 12 rows and 7 columns with sensible data types in all columns. We can assign it directly to a variable to continue working with it:
 
 ```{r}
 #| message: false
-df = read_delim("lecturer.csv")
+df = read_delim("survey.csv")
 ```
 
 Alternatively, we could have used the wrapper function `read_csv()`, which assumes a comma as the column separator:
 
 ```r
-read_csv("lecturer.csv")
+read_csv("survey.csv")
 ```
 
-Let's look at the same data, but this time it is separated by tabs in a `.dat` file called [`lecturer.dat`](lecturer.dat). To read this file, we can either use the generic `read_delim()` function with automatic detection (or if that doesn't work, with `delim="\t"`, where `\t` represents the tab character) or directly use the specialized `read_tsv()` function:
+Let's look at the same data, but this time it is separated by tabs in a `.dat` file called [`survey.dat`](survey.dat). To read this file, we can either use the generic `read_delim()` function with automatic detection (or if that doesn't work, with `delim="\t"`, where `\t` represents the tab character) or directly use the specialized `read_tsv()` function:
 
 ```r
-read_delim("lecturer.dat")
-read_delim("lecturer.dat", delim="\t")
-read_tsv("lecturer.dat")
+read_delim("survey.dat")
+read_delim("survey.dat", delim="\t")
+read_tsv("survey.dat")
 ```
 
 Another important property of such text files is the decimal separator for numbers. In English, we use a dot for decimals (e.g., `12.3` or `3.1415`), whereas in German, we use a comma (e.g., `12,3` or `3,1415`). You can specify the decimal separator in `read_delim()` using the `locale` argument, which defaults to a dot (as in `read_csv()` and `read_tsv()`). When numbers follow German notation, commas cannot also separate columns, so semicolons are typically used. For such files, set `delim=";"` and `locale=locale(decimal_mark=",")`, or use the `read_csv2()` wrapper, which assumes semicolons and commas as defaults.
@@ -121,21 +123,21 @@ Regardless of how decimal separators are represented in text files, R *always* u
 
 ## SPSS data
 
-If you want to read existing SPSS datasets (`.sav`), you can use the `read_sav()` function from the `haven` package, resulting in a tibble. The `haven` package can also import data from SAS and Stata. The following example imports data from the SPSS file [`lecturer.sav`](lecturer.sav):
+If you want to read existing SPSS datasets (`.sav`), you can use the `read_sav()` function from the `haven` package, resulting in a tibble. The `haven` package can also import data from SAS and Stata. The following example imports data from the SPSS file [`survey.sav`](survey.sav):
 
 ```r
 library(haven)
-df = read_sav("lecturer.sav")
+df = read_sav("survey.sav")
 ```
 
 
 ## Excel data
 
-If data is available as an Excel file (extension `.xlsx` or `.xls`), you can use the `read_excel()` function from the `readxl` package. Since this package is part of the Tidyverse, it also produces a tibble, as shown in the following example using [`lecturer.xlsx`](lecturer.xlsx):
+If data is available as an Excel file (extension `.xlsx` or `.xls`), you can use the `read_excel()` function from the `readxl` package. Since this package is part of the Tidyverse, it also produces a tibble, as shown in the following example using [`survey.xlsx`](survey.xlsx):
 
 ```r
 library(readxl)
-df = read_excel("lecturer.xlsx")
+df = read_excel("survey.xlsx")
 ```
 
 
@@ -143,9 +145,7 @@ df = read_excel("lecturer.xlsx")
 
 RStudio provides a graphical dialog to import data in many formats. Conveniently, you always get the corresponding R code that correctly imports the data – this code can then be used in your own scripts.
 
-To import data, you can click on the desired file in the *Files* view in the lower right corner and select *Import Dataset*. Alternatively, click on *Import Dataset* in the *Environment* view in the upper right corner, followed by the desired format (for text files, make sure to select "From Text (readr)..."). This functionality is also available in the *File* menu under the *Import Dataset* entry. A new window opens, showing a preview of the file to be imported. You can also tweak various parameters (depending on the file format to be imported) – the effect on the imported data is immediately visible in the preview. The corresponding R code is located at the bottom right. The following image shows this dialog for the previous example SPSS file.
-
-![](import.png)
+To import data, you can click on the desired file in the *Files* view in the lower right corner and select *Import Dataset*. Alternatively, click on *Import Dataset* in the *Environment* view in the upper right corner, followed by the desired format (for text files, make sure to select "From Text (readr)..."). This functionality is also available in the *File* menu under the *Import Dataset* entry. A new window opens, showing a preview of the file to be imported. You can also tweak various parameters (depending on the file format to be imported) – the effect on the imported data is immediately visible in the preview. The corresponding R code is located at the bottom right.
 
 
 ## Data preparation
@@ -154,33 +154,33 @@ Regardless of the file format, the data ultimately ends up in a data frame (or t
 
 ```{r}
 #| message: false
-(df = read_csv("lecturer.csv"))
+(df = read_csv("survey.csv"))
 ```
 
-Apparently, all numerical values were correctly recognized as numbers (the abbreviation `<dbl>` means "double" and corresponds to decimal numbers, i.e., a numerical vector). However, the third column `job` has only two values, which actually represent two different professions (`1` stands for "Lecturer", `2` for "Student"). Here, a categorical type (a factor, more on this later) would be better suited than a numerical one. The first column `name` was correctly recognized as `chr` (character vector). The second column `birth_date` was also recognized as a character vector, but there is a specific data type for date values in R (which allows calculations with such values) that we should prefer.
+Apparently, all numerical values were correctly recognized as numbers (the abbreviation `<dbl>` means "double" and corresponds to decimal numbers, i.e., a numerical vector). However, the third column `program` has only two values, which actually represent two different study programs (`1` stands for "Psychology", `2` for "Computer Science"). Here, a categorical type (a factor, more on this later) would be better suited than a numerical one. The first column `name` was correctly recognized as `chr` (character vector). The second column `birth_date` was also recognized as a character vector, but there is a specific data type for date values in R (which allows calculations with such values) that we should prefer.
 
 
 ### Factors
 
 In R, categorical data — values that can only take a limited set of options — are represented using the `factor` type. You can create these vectors with the `factor()` function, which by default creates unordered (nominal) factors. To create an ordered (ordinal) factor, set the argument `ordered=TRUE`.
 
-In our example, the `job` column is of type `dbl` but should be interpreted as a factor. We can reassign this column accordingly (assuming we know which numbers correspond to the respective factor levels, i.e., `1` corresponds to "Lecturer" and `2` corresponds to "Student"):
+In our example, the `program` column is of type `dbl` but should be interpreted as a factor. We can reassign this column accordingly (assuming we know which numbers correspond to the respective factor levels, i.e., `1` corresponds to "Psychology" and `2` corresponds to "Computer Science"):
 
 ```{r}
-df$job = factor(df$job, levels=c(1, 2), labels=c("Lecturer", "Student"))
+df$program = factor(df$program, levels=c(1, 2), labels=c("Psychology", "Computer Science"))
 df
 ```
 
 The three arguments are:
 
-- `df$job` is the original vector.
+- `df$program` is the original vector.
 - `levels=c(1, 2)` specifies which values (levels) are present in the original data and should be used.
-- `labels=c("Lecturer", "Student")` assigns appropriate names (labels) to the levels.
+- `labels=c("Psychology", "Computer Science")` assigns appropriate names (labels) to the levels.
 
-The `job` column now has the desired `factor` type (`<fct>` in the tibble representation). We can also explicitly check this with the `class()` function:
+The `program` column now has the desired `factor` type (`<fct>` in the tibble representation). We can also explicitly check this with the `class()` function:
 
 ```{r}
-class(df$job)
+class(df$program)
 ```
 
 
@@ -210,6 +210,10 @@ class(dates)
 ```
 
 The abbreviations like `%d`, `%m`, and `%y`, along with many others, are explained in the documentation for `as.Date()` (or actually its base function `strptime()`). You can look them up by using `?strptime`, so there's no need to memorize them.
+
+:::{.callout-tip}
+In the next chapter, we will learn about the `dplyr` package, which allows us to perform all of these preparation steps (and many more) in a more concise and readable way.
+:::
 
 
 ## Saving data
@@ -244,3 +248,60 @@ Text files are best for small to medium-sized data sets. Large data sets can res
     ```
 
     What happens if you convert this vector into a factor, but only want to use the levels `1` and `2` (with the labels `"one"` and `"two"`, respectively)? How does R handle the (unused) value `3` in this case?
+
+
+## Solutions
+
+Try to solve the exercises on your own before you take a look at the solutions (click on an exercise to show its solution). Note that there are usually multiple ways to solve an exercise.
+
+:::{.callout-note collapse="true" title="Exercise 1"}
+```r
+?read_delim
+```
+
+- The argument `delim` sets the column separator.
+- The argument `locale` sets the decimal separator (e.g., `locale=locale(decimal_mark=",")`).
+- The argument `na` sets the character(s) that represent missing values (by default, empty fields and `"NA"`).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 2"}
+The file uses semicolons as column separators and commas as decimal separators:
+
+```{r}
+read_delim("homework.csv", delim=";", locale=locale(decimal_mark=","))
+```
+
+Alternatively, `read_csv2("homework.csv")` produces the same result. The first column is a character vector, the other three columns are numeric (`dbl`).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 3"}
+```{r}
+#| message: false
+(wahl16 = read_csv("wahl16.csv"))
+votes = colSums(wahl16[, -1])  # total votes per candidate
+votes / sum(votes)  # relative votes
+round(votes / sum(votes) * 100, 2)  # in percent
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 4"}
+```{r}
+#| message: false
+covid = read_delim("covid19.csv", delim=";", locale=locale(decimal_mark=","))
+dim(covid)
+class(covid$SiebenTageInzidenzFaelle)
+covid$Time = as.Date(covid$Time, format="%d.%m.%Y")
+covid
+```
+
+The data set has `r nrow(covid)` rows and `r ncol(covid)` columns. The `format` argument in `as.Date()` only describes the date part, and the remaining characters (the time) are ignored.
+:::
+
+:::{.callout-note collapse="true" title="Exercise 5"}
+```{r}
+x = c(1, 2, 3)
+factor(x, levels=c(1, 2), labels=c("one", "two"))
+```
+
+Values that do not correspond to any of the specified levels are converted to missing values (`NA`).
+:::
