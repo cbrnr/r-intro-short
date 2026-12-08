@@ -1,5 +1,5 @@
 ---
-title: "2 – The R Environment"
+title: "2 – The R environment"
 subtitle: "Introduction to R"
 author: "Clemens Brunner"
 date: 2026-12-21

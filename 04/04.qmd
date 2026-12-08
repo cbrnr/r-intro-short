@@ -23,7 +23,7 @@ theme:
 Vectors represent *one-dimensional* data such as sequences of numbers. In practice, data is often available as a table consisting of two dimensions (rows and columns). R includes two data types suitable to represent tabular data: `matrix` (or more generally `array`) and `data.frame`. Whereas a `matrix` is basically just a slightly enhanced vector (remember that all elements must have the same data type), data frames are more versatile, because they can hold columns with different data types.
 
 
-## Matrix
+## Matrices
 
 ### Relationship to vectors
 

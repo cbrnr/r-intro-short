@@ -3,7 +3,7 @@
 Course materials for a two-day introductory R workshop, available online at https://cbrnr-r-short.share.connect.posit.cloud.
 
 1. [Basics](https://cbrnr-r-short.share.connect.posit.cloud/01/01.html)
-2. [The R Environment](https://cbrnr-r-short.share.connect.posit.cloud/02/02.html)
+2. [The R environment](https://cbrnr-r-short.share.connect.posit.cloud/02/02.html)
 3. [Vectors](https://cbrnr-r-short.share.connect.posit.cloud/03/03.html)
 4. [Tables](https://cbrnr-r-short.share.connect.posit.cloud/04/04.html)
 5. [Importing data](https://cbrnr-r-short.share.connect.posit.cloud/05/05.html)
