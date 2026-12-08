@@ -35,7 +35,7 @@ str(airquality)
 
 ## The building blocks of a plot
 
-First, we need to activate the `ggplot2` package (we will also need `dplyr` from the previous chapter later on):
+First, we need to activate the `ggplot2` package (we will also need `dplyr` from chapter 6 later on):
 
 ```{r}
 #| message: false
@@ -391,3 +391,107 @@ For publications, a *vector format* such as PDF or SVG is usually the better cho
 5. Using the `mtcars` data set, create a scatter plot of `drat` (rear axle ratio, x axis) and `mpg` (y axis), where the points are colored according to the number of cylinders `cyl`. Then display the same data in three separate panels (one per number of cylinders) with `facet_wrap()`, and save this plot as a PNG file with `ggsave()`.
 
 6. Compute the mean ozone concentration per month in the `airquality` data set with `group_by()` and `summarize()`, and visualize the result with a bar chart (hint: use `geom_col()` instead of `geom_bar()`, because the heights of the bars are already given by the data). Then create a plot that shows the raw ozone values per month instead. Which plot is more informative?
+
+
+## Solutions
+
+Try to solve the exercises on your own before you take a look at the solutions (click on an exercise to show its solution). Note that there are usually multiple ways to solve an exercise.
+
+:::{.callout-note collapse="true" title="Exercise 1"}
+```{r}
+#| warning: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep)) +
+    geom_point() +
+    labs(
+        x="Bill length (mm)",
+        y="Bill depth (mm)",
+        title="Bill dimensions of penguins"
+    )
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 2"}
+```{r}
+#| warning: false
+#| message: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep, color=species, shape=species)) +
+    geom_point() +
+    geom_smooth(method="lm") +
+    labs(
+        x="Bill length (mm)",
+        y="Bill depth (mm)",
+        color="Species",
+        shape="Species"
+    )
+```
+
+Because `color` and `shape` both map to `species`, `ggplot2` combines them into a single legend (as long as both legends have the same title).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 3"}
+The data set contains the tooth length (`len`) of guinea pigs that received one of three doses of vitamin C (`dose`) with one of two delivery methods (`supp`). One possible visualization:
+
+```{r}
+set.seed(1)
+ggplot(ToothGrowth, aes(x=factor(dose), y=len)) +
+    geom_boxplot(outlier.shape=NA) +
+    geom_jitter(width=0.15, alpha=0.5) +
+    facet_wrap(~supp) +
+    labs(x="Dose (mg/day)", y="Tooth length")
+```
+
+Tooth length increases with the dose. For low and medium doses, orange juice (OJ) seems to be more effective than ascorbic acid (VC).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 4"}
+```{r}
+set.seed(1)
+ggplot(mtcars, aes(x=factor(cyl), y=mpg)) +
+    geom_boxplot(outlier.shape=NA) +
+    geom_jitter(width=0.15, alpha=0.5) +
+    labs(x="Number of cylinders", y="Miles per gallon")
+```
+
+MPG measures how many miles a car can travel with one gallon of fuel, so *higher* values mean *lower* fuel consumption. Cars with more cylinders therefore consume more fuel.
+:::
+
+:::{.callout-note collapse="true" title="Exercise 5"}
+```{r}
+ggplot(mtcars, aes(x=drat, y=mpg, color=factor(cyl))) +
+    geom_point() +
+    labs(x="Rear axle ratio", y="Miles per gallon", color="Cylinders")
+```
+
+```{r}
+ggplot(mtcars, aes(x=drat, y=mpg)) +
+    geom_point() +
+    facet_wrap(~cyl) +
+    labs(x="Rear axle ratio", y="Miles per gallon")
+```
+
+```r
+ggsave("mtcars.png", width=7, height=4, dpi=300)
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 6"}
+```{r}
+airquality |>
+    group_by(Month) |>
+    summarize(mean_ozone=mean(Ozone, na.rm=TRUE)) |>
+    ggplot(aes(x=factor(Month), y=mean_ozone)) +
+    geom_col() +
+    labs(x="Month", y="Mean ozone (ppb)")
+```
+
+```{r}
+#| warning: false
+set.seed(1)
+ggplot(airquality, aes(x=factor(Month), y=Ozone)) +
+    geom_boxplot(outlier.shape=NA) +
+    geom_jitter(width=0.15, alpha=0.3) +
+    labs(x="Month", y="Ozone (ppb)")
+```
+
+The second plot is much more informative: it shows the number of data points per month, their spread, and potential outliers. The bar chart hides all of this information.
+:::
