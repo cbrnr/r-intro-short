@@ -2,7 +2,7 @@
 title: "2 – The R Environment"
 subtitle: "Introduction to R"
 author: "Clemens Brunner"
-date: 2025-12-15
+date: 2026-12-21
 format:
   html:
     page-layout: full
@@ -82,6 +82,16 @@ install.packages("psych")
 ```
 
 Note that the package name must be enclosed in (single or double) quotes.
+
+:::{.callout-tip}
+Throughout this course, we will use the packages `tibble`, `readr`, `readxl`, `haven`, `dplyr`, `tidyr`, `ggplot2`, `psych`, `pastecs`, `car`, and `nycflights13`. You can install all of them right now with a single command:
+
+```r
+install.packages(c("tibble", "readr", "readxl", "haven", "dplyr", "tidyr", "ggplot2", "psych", "pastecs", "car", "nycflights13"))
+```
+
+Many of these packages are part of the [Tidyverse](https://www.tidyverse.org/), a collection of packages for data science that share a common design philosophy. Instead of installing them individually, you could also install the meta-package `tidyverse`, which includes all core Tidyverse packages (but is much larger). In this course, we will install and activate only the packages we actually need.
+:::
 
 Finally, here's the most important command that you will use over and over in your code. Activating a package (e.g. `psych`) is as simple as running the following command:
 
@@ -241,7 +251,7 @@ The "Description" section contains a slightly more detailed summary of what the 
 "Usage" describes how to call the function:
 
 ```
-sum(..., ra.rm = FALSE)
+sum(..., na.rm = FALSE)
 ```
 
 We already know that we have to write the function name followed by a pair of parentheses. In addition, this section also tells us which *arguments* we can (and must) pass – in this case, there are two possible arguments (`...` and `na.rm`). The second argument `na.rm` has a default value of `FALSE`, which means that if we do not pass a second argument in our function call, `na.rm` automatically gets its default value of `FALSE`.
@@ -346,7 +356,7 @@ mean(trim=0.25, x=numbers)
 
 4. Create a script called `my_first_script.R`. Add the following elements to your script:
 
-   - A comment containing the text "Exercise 3"
+   - A comment containing the text "Exercise 4"
    - Activate the package `psych`
    - Compute the mean of the numbers 45, 66, 37, 54, 17, and 22. Assign the result to the variable `m` – use only basic arithmetic operations (and not the function `mean()`)!
 
@@ -362,6 +372,6 @@ mean(trim=0.25, x=numbers)
 
 6. Read the documentation of `sum()` to answer the following questions:
 
-   - How many required arguments to we need to pass when calling the function?
+   - How many required arguments do we need to pass when calling the function?
    - How many optional arguments does the function have?
    - What does the function call `sum()` (no arguments) do (compare with the function call `mean()`)?
