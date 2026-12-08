@@ -153,8 +153,8 @@ The command `setwd("path/to/working/directory")` sets the working directory to t
 
 In summary, it is important to set the working directory to the desired location before sourcing an R script. However, do not include any `setwd()` commands in your script, because this prevents other people (and possibly your future self) from running the script. It is the user's responsibility to set the working directory correctly before running a script (or even better, to use a project as described in the next section).
 
-:::{.callout-note title="Example: why `setwd()` does not belong in a script"}
-Imagine that Anna writes the following script on her Windows computer:
+:::{.callout-note}
+To see why `setwd()` causes problems, imagine that Anna writes the following script on her Windows computer:
 
 ```r
 setwd("C:/Users/anna/Documents/thesis")
