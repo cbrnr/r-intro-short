@@ -153,7 +153,7 @@ Bear in mind that decimal numbers use a *point* as a decimal separator and not a
 
 1. Install the latest versions of R and RStudio on your computer. Once everything is installed, start RStudio and find out how to display the R and RStudio version numbers.
 
-2. Compute the result of 4 divided by 0.4. In addition, compute the integer result and the remainder.
+2. A movie marathon lasts 425 minutes. How many hours is that (as a decimal number)? Use integer division and the remainder to express the duration in full hours and remaining minutes.
 
 3. Assume you have measured the values 11, 27, 15, 10, 33, 18, 25, 22, 39, and 11. Calculate the arithmetic mean using only basic arithmetic operations in a single line of code.
 
@@ -184,12 +184,12 @@ In RStudio, the RStudio version is listed in "Help" – "About RStudio" (and the
 
 :::{.callout-note collapse="true" title="Exercise 2"}
 ```{r}
-4 / 0.4
-4 %/% 0.4
-4 %% 0.4
+425 / 60  # hours as a decimal number
+425 %/% 60  # full hours
+425 %% 60  # remaining minutes
 ```
 
-Surprisingly, the integer result is 9 (and not 10), and the remainder is 0.4 (and not 0). The reason is that computers represent decimal numbers in binary format, and many decimal numbers such as 0.4 cannot be represented exactly. Internally, 0.4 is stored as a number very slightly larger than 0.4, so it fits only nine times into 4. This is not a problem specific to R, but affects all programming languages (see [here](https://0.30000000000000004.com/) for more details).
+The movie marathon lasts about 7.08 hours, or 7 hours and 5 minutes.
 :::
 
 :::{.callout-note collapse="true" title="Exercise 3"}
