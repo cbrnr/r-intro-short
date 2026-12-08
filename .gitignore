@@ -2,3 +2,7 @@
 *_files/
 .Rhistory
 /.quarto/
+/_site/
+/site_libs/
+
+**/*.quarto_ipynb
