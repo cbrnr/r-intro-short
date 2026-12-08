@@ -11,4 +11,4 @@ Course materials for a two-day introductory R workshop, available online at http
 7. [Descriptive statistics](https://cbrnr-r-short.share.connect.posit.cloud/07/07.html)
 8. [Plots](https://cbrnr-r-short.share.connect.posit.cloud/08/08.html)
 
-The site is a [Quarto](https://quarto.org/) website. To render it locally, run `quarto render` in the root directory (this requires R and all packages listed in chapter 2). To publish an updated version, run `quarto publish posit-connect-cloud`.
+The site is a [Quarto](https://quarto.org/) website. To render it locally, run `quarto render` in the root directory (this requires R and all packages listed in chapter 2).
