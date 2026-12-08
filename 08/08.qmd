@@ -2,13 +2,13 @@
 title: "8 – Plots"
 subtitle: "Introduction to R"
 author: "Clemens Brunner"
-date: 2025-12-15
+date: 2026-12-22
 format:
   html:
     page-layout: full
 engine: knitr
 knitr:
-  opts_chunk: 
+  opts_chunk:
     R.options:
       width: 120
 highlight-style: github
@@ -20,40 +20,169 @@ theme:
 
 ## Introduction
 
-The R ecosystem offers several excellent packages for creating data visualizations. However, plots created with different packages cannot be combined. Therefore, we have to decide on a plotting package before creating a visualization.
+Visualizations are an essential part of every data analysis – patterns, outliers, or errors in the data often become apparent only when we look at them. The R ecosystem offers several packages for creating plots. In this chapter, we will use the `ggplot2` package from the Tidyverse. It follows a well-designed system (the so-called *Grammar of Graphics*), takes care of many tedious details (especially with grouped data, where colors and legends are created automatically), and is an excellent choice for publication-ready figures.
 
-The `graphics` package is also known as the base plotting system. It is part of R and does not need to be installed separately. The base plotting system is very well suited for quick visualizations – and with some additional effort, you can also create beautiful graphics for publications.
+:::{.callout-note}
+R also comes with a built-in plotting system (the so-called base plotting system from the `graphics` package, with functions such as `plot()`, `hist()`, or `boxplot()`). It is handy for quick looks at the data, and you will encounter it in many places. However, plots created with different plotting systems cannot be combined, so in this course we focus exclusively on `ggplot2`.
+:::
 
-The following examples use the `airquality` dataset included in R (a brief description is available in `?airquality`):
+The following examples use the built-in `airquality` data set (a brief description is available in `?airquality`):
 
 ```{r}
 str(airquality)
 ```
 
 
-## The `plot()` function
+## The building blocks of a plot
 
-One of the most important functions in the base plotting system is `plot()`. This function creates appropriate visualizations depending on the data to be displayed.
-
-If you pass a numerical vector, the function produces a dot plot. The x-axis shows the index of the data points, and the y-axis shows the data values:
+First, we need to activate the `ggplot2` package (we will also need `dplyr` from the previous chapter later on):
 
 ```{r}
-plot(airquality$Ozone)
+#| message: false
+library(ggplot2)
+library(dplyr)
 ```
 
-If you pass two numerical vectors, you get a so-called scatter plot. The first argument is displayed on the x-axis, and the second argument is displayed on the y-axis:
+In `ggplot2`, a plot consists of three building blocks:
+
+1. **Data**: a data frame (or tibble) containing the data to be plotted.
+2. **Mapping**: the assignment of columns to visual properties such as the x and y axes, color, or shape. We define a mapping with `aes()` (short for *aesthetics*).
+3. **Geom**: the type of geometric object used to represent the data, for example points, lines, or bars.
+
+We start by passing the data and the mapping to `ggplot()`. However, this does not produce a complete plot yet, but only an empty coordinate system with suitably scaled axes:
 
 ```{r}
-plot(airquality$Wind, airquality$Ozone)
+ggplot(airquality, aes(x=Wind, y=Ozone))
 ```
 
-The function can also handle date values. First, let's create a new column named `date` from the columns `Month` and `Day` (from the data description, we know that these were recorded in 1973):
+Only when we add a geom do we get a complete plot. For a scatter plot, we use `geom_point()`:
 
 ```{r}
-airquality$date = as.Date(
-    paste(airquality$Month, airquality$Day, "1973"),
-    format="%m %d %Y"
-)
+ggplot(airquality, aes(x=Wind, y=Ozone)) +
+    geom_point()
+```
+
+Inside `aes()`, we write column names without quotes (just like with `dplyr` verbs). In this example, we map the columns `Wind` and `Ozone` to the x and y axes, respectively.
+
+:::{.callout-note}
+The first two arguments of `ggplot()` are called `data` and `mapping`. Like with `dplyr` verbs, the first argument is always the data frame, which is why we usually omit the argument names. Written out in full, the previous example would be `ggplot(data=airquality, mapping=aes(x=Wind, y=Ozone))`.
+:::
+
+:::{.callout-note}
+The warning `Removed 37 rows containing missing values` is not an error, but rather a hint: the `Ozone` column contains 37 missing values, which `ggplot2` cannot plot. We will hide this warning in the following examples to keep the output tidy.
+:::
+
+The most important geoms are:
+
+| Geom             | Representation                          |
+|:-----------------|:----------------------------------------|
+| `geom_point()`   | points (scatter plot)                   |
+| `geom_line()`    | lines (e.g., time series)               |
+| `geom_histogram()` | histogram                             |
+| `geom_density()` | estimated density                       |
+| `geom_boxplot()` | boxplot                                 |
+| `geom_bar()`     | bars with counts                        |
+| `geom_jitter()`  | points with small random displacements  |
+| `geom_smooth()`  | smoothed curve or regression line       |
+
+Let's take a look at each of these geoms.
+
+
+## Histograms
+
+A histogram visualizes the distribution of a numeric column. We only need a mapping for the x axis, because `geom_histogram()` computes the counts on the y axis itself:
+
+```{r}
+#| warning: false
+ggplot(airquality, aes(x=Ozone)) +
+    geom_histogram()
+```
+
+We can set the number of bins with the `bins` argument (or alternatively their width with `binwidth`):
+
+```{r}
+#| warning: false
+ggplot(airquality, aes(x=Ozone)) +
+    geom_histogram(bins=15)
+```
+
+:::{.callout-note}
+If we do not specify `bins` or `binwidth`, `ggplot2` uses 30 bins and prints a corresponding message. This is a hint to choose the number of bins deliberately: too few bins hide the shape of the distribution, whereas too many bins make it look noisy. It is a good idea to try out a few different values.
+:::
+
+By default, the y axis shows absolute counts. Alternatively, we can show the *density* instead. This is useful if we want to add an estimated density curve to the same plot, because only then do both representations use the same scale:
+
+```{r}
+#| warning: false
+ggplot(airquality, aes(x=Ozone)) +
+    geom_histogram(aes(y=after_stat(density)), bins=15) +
+    geom_density(color="blue", linewidth=1)
+```
+
+:::{.callout-note}
+The mapping `y=after_stat(density)` tells `ggplot2` to put the density *computed* by the geom on the y axis instead of the counts. Note that this mapping is specified directly in the geom and not in `ggplot()` – a mapping in `ggplot()` applies to *all* geoms, whereas a mapping in a geom applies only to this particular geom.
+:::
+
+This example also demonstrates an essential principle of `ggplot2`: a plot is composed of any number of *layers*, which we combine with `+`. The order of the layers matters, because the first layer is drawn first, the second one on top of it, and so on. In our example, the histogram is drawn first, and the density curve is drawn on top of it.
+
+
+## Boxplots
+
+Another way to visualize the distribution of values is `geom_boxplot()`. A boxplot shows the median, the [interquartile range (IQR)](https://en.wikipedia.org/wiki/Interquartile_range), as well as the minimum and maximum (plus any outliers) of the data:
+
+```{r}
+ggplot(airquality, aes(y=Temp)) +
+    geom_boxplot()
+```
+
+A single boxplot is not very informative – it gets interesting when we compare multiple groups. To do this, we map the grouping column to the x axis:
+
+```{r}
+ggplot(airquality, aes(x=factor(Month), y=Temp)) +
+    geom_boxplot()
+```
+
+:::{.callout-important}
+The `Month` column is numeric, but we want to use it as a *grouping variable* here. Therefore, we need to convert it to a factor with `factor()` – otherwise, `ggplot2` creates a continuous x axis and draws a single wide boxplot across all months. We can perform this conversion directly inside `aes()`.
+:::
+
+
+### Showing raw data
+
+Summary statistics such as the mean, median, or standard deviation always hide some information. For example, a bar chart showing only the monthly means would not be very informative – we could see neither how many data points there are nor how much they vary. In general, you should therefore always show the *raw data* in addition to any summaries. This is what `geom_jitter()` is for – it shifts data points by a small random amount horizontally, so that they do not overlap exactly:
+
+```{r}
+#| warning: false
+set.seed(1)
+ggplot(airquality, aes(x=factor(Month), y=Ozone)) +
+    geom_boxplot(outlier.shape=NA) +
+    geom_jitter(width=0.15, alpha=0.3)
+```
+
+Now we can see the actual data points in addition to the summary statistics (median, IQR, etc.). The `width` argument controls how much the points can be shifted horizontally. The argument `outlier.shape=NA` hides the outliers of the boxplot – these are already shown as raw data and would otherwise be drawn twice. To make the random displacements reproducible, we initialized the random number generator with `set.seed(1)`.
+
+:::{.callout-tip}
+The `alpha` argument controls the transparency of the points (1 means opaque, 0 means completely transparent). This is helpful when many points overlap, because we can then see where most data points are located.
+:::
+
+
+## Bar charts
+
+To visualize the counts of the levels of a categorical variable, we use `geom_bar()`. Again, we only need a mapping for the x axis, because the counts are computed automatically:
+
+```{r}
+ggplot(airquality, aes(x=factor(Month))) +
+    geom_bar()
+```
+
+
+## Line plots
+
+For time series, we usually want to connect the data points with lines. To do this, let's first create a new column called `date` from the two numeric columns `Month` and `Day` (according to the documentation, the data was recorded in 1973). We already know how to add a new column with `mutate()`:
+
+```{r}
+airquality = airquality |>
+    mutate(date=as.Date(paste(Month, Day, "1973"), format="%m %d %Y"))
 ```
 
 :::{.callout-tip}
@@ -61,375 +190,204 @@ The `paste()` function concatenates multiple character vectors element-wise into
 
 ```{r}
 paste("Hello", "World")
-```
-
-The individual arguments can be vectors with any number of elements:
-
-```{r}
 paste(c("Hello", "Sup"), c("Jane", "John"))
 ```
+
+In our example, `paste(Month, Day, "1973")` produces values such as `"5 1 1973"`, which we then convert to dates with `as.Date()` and the format `"%m %d %Y"` (see chapter 5).
 :::
 
-The result looks like this:
+Now we can use this date column for the x axis. `ggplot2` handles dates automatically and labels the x axis with month names:
 
 ```{r}
-paste(airquality$Month, airquality$Day, "1973")
+#| warning: false
+ggplot(airquality, aes(x=date, y=Ozone)) +
+    geom_line()
 ```
 
-This vector can then be converted into a date vector using the `as.Date()` function with the argument `format="%m %d %Y"`, which we assign to the `date` column in the data frame:
+This line plot also clearly shows the missing values in the data (where the line is interrupted).
+
+
+## Customizing plots
+
+We often want to customize various properties of a plot, such as colors, symbols, titles, or axis labels. Labels are set with `labs()`, which we simply add as another layer:
 
 ```{r}
-class(airquality$date)
+#| warning: false
+ggplot(airquality, aes(x=Wind, y=Ozone)) +
+    geom_point() +
+    labs(
+        x="Wind (mph)",
+        y="Ozone (ppb)",
+        title="New York City air quality (1973)"
+    )
 ```
 
-Now we can use this date column for the x-axis. In this example, the names of the five months are automatically displayed on the x-axis:
+Properties that should *not* depend on the data are set directly in the geom, i.e., *outside* of `aes()`:
 
 ```{r}
-plot(airquality$date, airquality$Ozone)
+#| warning: false
+ggplot(airquality, aes(x=Wind, y=Ozone)) +
+    geom_point(color="orange", shape=17, size=2)
 ```
 
-If you pass a factor to the function, you get a bar chart with the frequencies of the individual levels:
+The most important of these properties are:
+
+| Property    | Meaning                                                       |
+|:------------|:--------------------------------------------------------------|
+| `color`     | color (for areas: border color)                               |
+| `fill`      | fill color of areas                                           |
+| `shape`     | [symbol](https://ggplot2.tidyverse.org/articles/ggplot2-specs.html#sec:shape-spec) (circle, triangle, cross, ...) |
+| `size`      | size of points and symbols                                    |
+| `linewidth` | line width                                                    |
+| `linetype`  | line type (`"solid"`, `"dashed"`, `"dotted"`, ...)            |
+| `alpha`     | transparency                                                  |
+
+Finally, the `theme_*()` functions change the overall appearance of a plot (background, grid lines, font sizes). Popular choices include `theme_minimal()`, `theme_bw()`, and `theme_classic()`:
 
 ```{r}
-plot(factor(airquality$Month))
-```
-
-
-## Histograms
-
-The `hist()` function creates a histogram of a vector:
-
-```{r}
-hist(airquality$Ozone)
-```
-
-A histogram visualizes the distribution of the values in a vector. You can explicitly set the number of bins in the histogram with the `breaks` argument:
-
-```{r}
-hist(airquality$Ozone, breaks=30)
-```
-
-:::{.callout-note}
-The `breaks` argument is only a recommendation – the actual number of bins is adjusted to keep the plot readable.
-:::
-
-
-## Boxplots
-
-Another way to graphically represent the distribution of values is the `boxplot()` function. A boxplot shows the median, the interquartile range (IQR), as well as the minimum and maximum (plus any outliers) of the data. Here is an example of a boxplot for the `Temp` column:
-
-```{r}
-boxplot(airquality$Temp)
-```
-
-A single boxplot is relatively uninformative. If you pass a formula instead of a vector, you can create multiple boxplots in a single graph.
-
-:::{.callout-note}
-A *formula* in R is defined by the tilde character (`~`) with expressions on its left and right sides. An example of a formula is `y ~ x` with `y` on the left side and `x` on the right side. The meaning of a formula depends on the specific function. Many functions require formulas as arguments, and we will use formulas extensively when calculating linear models.
-:::
-
-The following example creates boxplots for `airquality$Temp` separately for all levels of `airquality$Month`:
-
-```{r}
-boxplot(airquality$Temp ~ airquality$Month)
-```
-
-In this case, the left side of the formula determines the values on the y-axis, and the right side determines the values on the x-axis.
-
-
-## Adjusting plots
-
-Often, we need to adjust various plot properties, such as the line type, colors, symbols, titles, axis labels, and so on. Many parameters can be passed as arguments when creating the graphic. An adapted version of the previous scatter plot example is:
-
-```{r}
-plot(
-    airquality$Wind,
-    airquality$Ozone,
-    xlab="Wind (mph)",  # x-axis label
-    ylab="Ozone (ppb)",  # y-axis label
-    main="New York City air quality (1973)",  # title
-    pch=21,  # circle with border
-    bg="lightblue"  # background color
-)
-```
-
-We can improve the visualization of the ozone values over time by setting the following arguments (here, the `type` argument specifies the [plot type](http://www.statmethods.net/graphs/line.html); in this example, we set it to `"l"`, which corresponds to a line plot):
-
-```{r}
-plot(
-    airquality$date,
-    airquality$Ozone,
-    xlab="",
-    ylab="Ozone (ppb)",
-    main="",  # no title
-    type="l",  # line plot
-    col="orange"
-)
-```
-
-This line plot also clearly shows missing values in the data (where the line is interrupted).
-
-The various plot functions have many common parameters that can be used to influence the appearance of the plots. In the previous examples, we adjusted the following parameters:
-
-* `xlab`: x-axis label
-* `ylab`: y-axis label
-* `type`: [plot type](http://www.statmethods.net/graphs/line.html) (lines, dots, both, ...)
-* `pch`: [symbol](http://www.cookbook-r.com/Graphs/Shapes_and_line_types/) (circle, triangle, square, ...)
-* `main`: title
-* `col`: color
-
-The `par()` function can be used to query or globally set all relevant parameters (the documentation `?par` provides a description of all supported parameters). If you call this function without arguments, you get the current values of all graphical parameters. You can also globally change individual parameters, i.e., after a change, new plots will always be created with the new parameters.
-
-The following example demonstrates the use of `par()`. First, we query the current value of the `col` parameter (i.e., the color). This works with the `$` notation (which is similar to extracting columns from a data frame):
-
-```{r}
-par()$col
-```
-
-We can observe that the color is set to black. This is also confirmed by a small example plot, which consists of black elements by default:
-
-```{r}
-plot(sin(seq(0, 2*pi, length.out=50)), type="o", xlab="", ylab="")
-```
-
-After globally setting the color to red, all subsequent plots will use this value as a new default:
-
-```{r}
-par(col="red")
-par()$col
-plot(sin(seq(0, 2*pi, length.out=50)), type="o", xlab="", ylab="")
-```
-
-Before creating additional plots, we will reset the color to black:
-
-```{r}
-par(col="black")
-```
-
-Other commonly used parameters include `lty` (line type) and `cex.axis` (size of the axis labels):
-
-```{r}
-plot(
-    sin(seq(0, 2*pi, length.out=50)),
-    type="l",
-    xlab="",
-    ylab="",
-    cex.axis=0.6,  # axis label size
-    lty=2,  # line type
-    main="Sine"
-)
-```
-
-The following line types are possible values for `lty`:
-
- `lty`  Type
-------  ----
-0       empty (no line)
-1       solid (default)
-2       dashed
-3       dotted
-4       dot–dash
-5       long dash
-6       short dash–long dash
-
-The documentation of the `points()` function lists all available symbols for `pch`. The `cex.axis` parameter sets a scaling factor for the axis label; by default, this is 1 – values less than 1 reduce the axis label, values greater than 1 enlarge it.
-
-
-## Adding elements to plots
-
-The base plotting system allows us to create a plot and then add additional graphical elements. To do this, we use specific functions that we will discuss below.
-
-We can add a title with `title()`:
-
-```{r}
-with(airquality, plot(Wind, Ozone))
-title(main="Ozone and Wind in NYC")
+#| warning: false
+ggplot(airquality, aes(x=Wind, y=Ozone)) +
+    geom_point() +
+    theme_minimal()
 ```
 
 :::{.callout-tip}
-This example also uses the `with()` function. This function allows us to use column names from a data frame directly within the parentheses. For example, instead of `airquality$Ozone`, we can write `Ozone`. This means that the first line of the example is equivalent to `plot(airquality$Wind, airquality$Ozone)`. However, note how the default axis labels depend on the x and y arguments!
+If you want to use a theme for all plots in a script, you can set it once at the beginning with `theme_set(theme_minimal())`.
 :::
 
-We can add points with `points()`. This can be used, for example, to display groups of data in different colors. We start with an empty plot (`type="n"`) and then add points with different colors and symbols. The `legend()` function adds a legend:
+
+## Groups and legends
+
+The real strength of `ggplot2` becomes apparent when we want to distinguish groups. We simply map the grouping column to a visual property such as `color` – colors *and* legend are then created automatically. We will use the built-in `penguins` data set (available since R 4.5) for the following examples:
 
 ```{r}
-with(airquality, plot(Wind, Ozone, main="", type="n"))
-with(subset(airquality, Month != 5), points(Wind, Ozone, col="red", pch=20))
-with(subset(airquality, Month == 5), points(Wind, Ozone, col="blue", pch=17))
-legend(
-    "topright",
-    pch=c(17, 20),
-    col=c("blue", "red"),
-    legend=c("May", "Other Months")
-)
+#| warning: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep, color=species)) +
+    geom_point()
 ```
 
-We can add a regression line with the `abline()` function:
+Similarly, we can map columns to other properties, such as the symbol (`shape`) or size (`size`):
 
 ```{r}
-with(airquality, plot(Wind, Ozone, main="", pch=20))
-model = lm(Ozone ~ Wind, airquality)
-abline(model, lwd=2, col="blue")
+#| warning: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep, color=species, shape=species)) +
+    geom_point(size=2, alpha=0.7)
 ```
 
-Here, we pass the line as a linear model computed by `lm()`, which we will learn more about later in this course. For now, it is sufficient to know that this function expects a formula of the form `y ~ x`, where you specify the column names corresponding to the x and y axes.
+:::{.callout-important}
+The difference between inside and outside of `aes()` is crucial: `color=species` *inside* `aes()` means "color the points according to the column `species`", whereas `color="red"` *outside* `aes()` means "color all points red". Only the former produces a legend, because only there does the color represent information from the data.
+:::
 
-We can add text and arrows with `text()` and `arrows()`, respectively:
+
+## Adding layers
+
+Additional layers are simply added with `+`. A frequently used layer is `geom_smooth()`, which adds a regression line to a scatter plot:
 
 ```{r}
-with(airquality, plot(Wind, Ozone, main="", pch=20))
-text(15, 100, "Label")
-arrows(14.5, 90, 14, 75, length=0.1)
+#| warning: false
+#| message: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep)) +
+    geom_point(alpha=0.5) +
+    geom_smooth(method="lm") +
+    labs(x="Bill length (mm)", y="Bill depth (mm)", title="Penguins")
 ```
 
+To get a straight regression line, we need to specify `method="lm"` (for *linear model*). By default, `geom_smooth()` computes a non-parametric smoothed curve that follows the data points as closely as possible (but is not a straight line).
 
-## Displaying raw data
+:::{.callout-note}
+The gray band around the line represents the 95% confidence interval of the regression line. You can disable it with `se=FALSE`.
+:::
 
-There are many ways to visualize the distribution of a (numerical) variable (e.g., histograms and boxplots). In principle, you should always display the raw data in the plot in addition to summary statistics (such as mean, median, dispersion, and so on). This is possible with the `stripchart()` function.
-
-Let's take the `airquality$Ozone` column as an example. You could display only its mean in a bar chart, but this would not be very informative:
+If a grouping is defined in the `aes()` of the `ggplot()` call, it applies to *all* layers – so we automatically get one regression line per group:
 
 ```{r}
-barplot(mean(airquality$Ozone, na.rm=TRUE))
+#| warning: false
+#| message: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep, color=species)) +
+    geom_point(alpha=0.5) +
+    geom_smooth(method="lm") +
+    labs(x="Bill length (mm)", y="Bill depth (mm)")
 ```
 
-A boxplot would be slightly better:
+:::{.callout-tip}
+Comparing the last two plots reveals a nice example of [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox): across all penguins, the relationship is *negative*, but within each species, it is clearly *positive*.
+:::
+
+
+## Multiple panels with `facet_wrap()`
+
+Instead of distinguishing groups by color, we can also show them in separate panels. This is what `facet_wrap()` does – we pass the grouping column with a tilde:
 
 ```{r}
-boxplot(airquality$Ozone)
-```
-
-The best option is to include the raw data in the plot with the `stripchart()` function:
-
-```{r}
-boxplot(airquality$Ozone)
-stripchart(
-    airquality$Ozone,
-    vertical=TRUE,
-    add=TRUE,
-    pch=19,
-    col=rgb(0, 0, 0, 0.25)
-)
-```
-
-Note that `add=TRUE` must be passed if you want to add the points from `stripchart()` to an existing plot (otherwise, the function creates a new plot). You could make further improvements here, such as jittering the points a little with `method="jitter"`.
-
-Here is a complete example with boxplots for each month and the underlying raw data:
-
-```{r}
-with(airquality, boxplot(Ozone ~ Month))
-stripchart(
-    airquality$Ozone ~ airquality$Month,
-    vertical=TRUE,
-    add=TRUE,
-    pch=19,
-    col=rgb(0, 0, 0, 0.25)
-)
-```
-
-
-## Combining multiple plots
-
-We can display multiple plots side by side (or in any rectangular grid) using the global `mfrow` or `mfcol` parameters. Specifically, we set the desired parameter to a vector with two elements, which indicates the number of rows and columns to reserve for subsequent plots. For example, `mfrow=c(3, 2)` corresponds to three rows and two columns, resulting in a total of six plots. Then we can create the corresponding number of plots with various functions such as `plot()`, `hist()`, `boxplot()`, and so on. We use `mfrow` if we want to fill the grid row by row or `mfcol` if we want to fill it column by column.
-
-```{r}
-par(mfrow=c(1, 2))  # 1 row, 2 columns
-with(airquality, plot(Wind, Ozone, main="Ozone and Wind", pch=20))  # plot 1
-with(airquality, plot(Solar.R, Ozone, main="Ozone and Solar Radiation", pch=20))  # plot 2
-```
-
-Once the plots are complete, it is advisable to reset the global parameter so that the next plot consists of a single visualization:
-
-```{r}
-par(mfrow=c(1, 1))
-```
-
-We can also use the `layout()` function to create more complex layouts. Here, we specify a matrix that contains the identifiers of the plots to be displayed. For example, to display three plots in two rows and two columns, with the first plot spanning both columns in the first row, we define the matrix as follows:
-
-```{r}
-(grid = matrix(c(1, 1, 2, 3), nrow=2, ncol=2, byrow=TRUE))
-```
-
-Now we apply this layout using the `layout()` function and create the three plots one after the other:
-
-```{r}
-#| fig-width: 7
-#| fig-height: 9
-layout(grid)
-plot(
-    airquality$date,
-    airquality$Temp,
-    type="l",
-    xlab="",
-    ylab="Temperature (°F)",
-    main="Temperature"
-)
-plot(
-    factor(airquality$Month),
-    main="Measurements per month",
-    xlab="Month",
-    ylab="Count",
-    col="lightblue"
-)
-plot(
-    airquality$Temp,
-    airquality$Ozone,
-    type="n",
-    xlab="Temperature (°F)",
-    ylab="Ozone (ppb)",
-    main="Ozone vs. Temperature"
-)
-abline(lm(Ozone ~ Temp, airquality), col="orange", lwd=2)
-points(airquality$Temp, airquality$Ozone, pch=16, col=rgb(0, 0, 0, 0.5))
+#| warning: false
+ggplot(penguins, aes(x=bill_len, y=bill_dep)) +
+    geom_point(alpha=0.5) +
+    facet_wrap(~species)
 ```
 
 :::{.callout-note}
-Specifying the color as `col=rgb(0, 0, 0, 0.5)` in the last example defines the color black using the first three values (RGB, i.e., red, green, and blue) and the transparency using the fourth value (1 means opaque and 0 means completely transparent – 0.5 is therefore semi-transparent).
+The expression `~species` is a so-called *formula*. A formula in R is defined by the tilde character (`~`) with expressions on its left and right sides, for example `y ~ x`. In `facet_wrap()`, the left side is empty. The meaning of a formula depends on the specific function, and many functions (especially those for statistical models) use formulas as arguments.
 :::
 
-After creating the plot, you should reset the parameter, either as shown above with `par(mfrow=c(1, 1))` or with:
+All panels automatically share the same axis ranges, so they can be compared directly. If you want to arrange several completely *different* plots in a single figure, take a look at the [patchwork](https://patchwork.data-imaginist.com/) package, which lets you combine existing plots with `+` and `/`.
+
+
+## From pipelines to plots
+
+Because `ggplot()` takes a data frame as its first argument, we can append it directly to a `dplyr` pipeline. Note that the pipeline uses `|>`, whereas the layers of the plot are combined with `+`:
 
 ```{r}
-layout(1)
+#| warning: false
+airquality |>
+    filter(Month %in% c(7, 8)) |>
+    mutate(celsius=(Temp - 32) * (5/9), month=factor(Month, labels=c("July", "August"))) |>
+    ggplot(aes(x=celsius, y=Ozone, color=month)) +
+    geom_point() +
+    labs(x="Temperature (°C)", y="Ozone (ppb)", color="Month")
 ```
 
+:::{.callout-tip}
+The `%in%` operator checks for each element on the left whether it is contained in the vector on the right. Here, `Month %in% c(7, 8)` is equivalent to `Month == 7 | Month == 8`.
+:::
 
-## Extending base plotting with `tinyplot`
 
-The base plotting system is a powerful tool, but it can feel a bit clunky at times. If you want to add more advanced features to your plots, consider using the [`tinyplot`](https://github.com/grantmcdermott/tinyplot) package. It is designed as a drop-in replacement with no additional dependencies, and it allows you to create more complex plots with less code. For example, the scatter plot with regression line from above can be created as follows:
+## Saving plots
 
-```{r}
-library(tinyplot)
+So far, we have only looked at plots on the screen. For a paper or thesis, however, we need to save them to a file. In RStudio, you can do this in the *Plots* pane via *Export*, but for a reproducible analysis, you should do it directly in your script.
 
-tinytheme("minimal")  # optionally set a theme
+The `ggsave()` function saves the most recently created plot by default, and it determines the file format from the file extension:
 
-plt(
-    Ozone ~ Wind,
-    data=airquality,
-    alpha=0.5,
-    main="Ozone and Wind in NYC",
-    sub="May–September 1973"
-)
-plt_add(type="lm", col="blue", lwd=2)
+```r
+ggplot(penguins, aes(x=bill_len, y=bill_dep, color=species)) +
+    geom_point()
+
+ggsave("penguins.png", width=7, height=5, dpi=300)
 ```
 
-See the [tinyplot documentation](https://grantmcdermott.com/tinyplot/index.html) for more information and examples.
+This creates the file `penguins.png` in the current working directory. By default, width and height are specified in inches (you can change this with the `units` argument), and `dpi` sets the resolution (the default value of 300 is well suited for print).
+
+Alternatively, you can assign a plot to a variable and pass it explicitly:
+
+```r
+p = ggplot(penguins, aes(x=bill_len, y=bill_dep)) + geom_point()
+ggsave("penguins.pdf", plot=p, width=7, height=5)
+```
+
+:::{.callout-tip}
+For publications, a *vector format* such as PDF or SVG is usually the better choice, because it can be scaled arbitrarily without becoming blurry.
+:::
 
 
 ## Exercises
 
-1. Load the `penguins` dataset from the `palmerpenguins` package and create a scatter plot of the `bill_length_mm` column on the x-axis and the `bill_depth_mm` column on the y-axis. Label the axes with meaningfully!
+1. Create a scatter plot of the columns `bill_len` (x axis) and `bill_dep` (y axis) from the built-in `penguins` data set. Label the axes meaningfully and add a title!
 
-2. Recreate the scatter plot from Exercise 1, but this time display the points of the three species in different colors and add an appropriate legend. You can, for example, first create an empty plot with the argument `type="n"` and then use `points()` to add data points for the three species in different colors.
+2. Recreate the scatter plot from Exercise 1, but this time display the points of the three species in different colors and shapes. Then add a regression line for each species.
 
-3. Inspect the `ToothGrowth` dataset (make sure to read its documentation) and create a meaningful plot. Use functions we have discussed in this session (i.e., `plot()`, `hist()`, or `boxplot()`) – of course, multiple plots per figure are also encouraged (using `par(mfrow)` or `layout()`)!
+3. Inspect the `ToothGrowth` data set (make sure to read its documentation) and create a meaningful plot using the functions we have discussed in this chapter.
 
-4. Use the `mtcars` dataset and create a boxplot of the `mpg` variable depending on `cyl`. Which vehicles consume more or less fuel? Pay attention to the correct interpretation of fuel consumption in MPG (miles per gallon)!
+4. Use the `mtcars` data set and create a boxplot of the `mpg` variable depending on `cyl` (and show the raw data as well). Which vehicles consume more or less fuel? Pay attention to the correct interpretation of fuel consumption in MPG (miles per gallon)!
 
-5. Combine the following three plots in a single figure using the `mtcars` dataset:
+5. Using the `mtcars` data set, create a scatter plot of `drat` (rear axle ratio, x axis) and `mpg` (y axis), where the points are colored according to the number of cylinders `cyl`. Then display the same data in three separate panels (one per number of cylinders) with `facet_wrap()`, and save this plot as a PNG file with `ggsave()`.
 
-    1. Scatter plot of `mpg` against `drat`
-    2. Boxplot of `mpg` depending on `cyl` (see Exercise 4)
-    3. Histogram of `mpg`
-
-    Use a suitable arrangement of the three plots (e.g., using `layout()`)!
+6. Compute the mean ozone concentration per month in the `airquality` data set with `group_by()` and `summarize()`, and visualize the result with a bar chart (hint: use `geom_col()` instead of `geom_bar()`, because the heights of the bars are already given by the data). Then create a plot that shows the raw ozone values per month instead. Which plot is more informative?
