@@ -265,6 +265,38 @@ rep(c(0, 1, 2), times=c(10, 10, 10))  # identical to each=10
 ```
 
 
+## Random numbers
+
+Random numbers are needed for many applications, for example to generate example data or to simulate experiments. The `rnorm()` function generates normally distributed random numbers; we specify the desired number of values and optionally the mean and standard deviation:
+
+```{r}
+rnorm(5)  # 5 numbers from a standard normal distribution
+rnorm(5, mean=100, sd=15)
+```
+
+The `sample()` function draws a random sample from an existing vector. By default, it samples *without* replacement (each element can be drawn only once), whereas `replace=TRUE` samples *with* replacement (elements can be drawn multiple times):
+
+```{r}
+sample(1:10, 5)  # 5 different numbers from 1:10
+sample(1:10, 15, replace=TRUE)  # 15 numbers, repetitions possible
+sample(c("placebo", "treatment"), 8, replace=TRUE)
+```
+
+By their very nature, random numbers are different every time we generate them. This is a problem for a *reproducible* analysis, because we would get different results every time we run the script. The `set.seed()` function puts the random number generator into a defined initial state – all subsequently generated random numbers are still random, but they are identical every time we run the code:
+
+```{r}
+set.seed(42)
+sample(1:10, 5)
+
+set.seed(42)
+sample(1:10, 5)  # same result as above
+```
+
+:::{.callout-tip}
+It does not matter which number you pass to `set.seed()` (you will often see `1`, `42`, or `123`) – the only thing that matters is that you call the function at all.
+:::
+
+
 ## Indexing
 
 Very often, we need to extract only specific values from a vector (for example the first 10 elements of a long vector). The position of an element in a vector is called its *index*. R starts counting at 1 (in contrast to many other programming languages that start counting at 0), so the first element has index 1, the second element has index 2, and so on.
@@ -306,6 +338,28 @@ x
 x > 5
 x[x > 5]
 ```
+
+
+## Sorting
+
+The `sort()` function returns the elements of a vector in ascending order (or in descending order with `decreasing=TRUE`):
+
+```{r}
+(x = c(44, 23, -56, 98, 32))
+sort(x)
+sort(x, decreasing=TRUE)
+```
+
+Sometimes, however, we do not want the sorted *values*, but the *positions* of the values in sorted order. This is what `order()` returns – and because the result is an index vector, we can use it to sort a vector (or later even an entire table):
+
+```{r}
+order(x)  # x[3] is the smallest element, followed by x[2], x[5], ...
+x[order(x)]  # same result as sort(x)
+```
+
+:::{.callout-tip}
+For numeric vectors, a leading minus sign reverses the sort order, i.e., `order(-x)` sorts in descending order.
+:::
 
 
 ## Named vectors
@@ -420,3 +474,104 @@ sum(is.na(vect))  # number of missing values
    ```
 
    How can you compute a vector of variances?
+
+9. Simulate 20 rolls of a (fair, six-sided) die with `sample()`. Make sure that you get the same result every time you run your code. How often did you roll a six?
+
+10. Generate 15 normally distributed random numbers with a mean of 100 and a standard deviation of 15 (use `set.seed(1)` first). Sort the numbers in descending order. At which positions in the original vector are the three largest numbers located?
+
+
+## Solutions
+
+Try to solve the exercises on your own before you take a look at the solutions (click on an exercise to show its solution). Note that there are usually multiple ways to solve an exercise.
+
+:::{.callout-note collapse="true" title="Exercise 1"}
+```{r}
+r = 5
+(area = r^2 * pi)
+(circumference = 2 * r * pi)
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 2"}
+```{r}
+x = c(4, 18, -7, 16, 4, 29, 8, -44)
+y = x^2
+(z = c(x, y))
+length(z)
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 3"}
+```{r}
+x = c(44, 23, -56, 98, 99, 32, 45, 19, 22)
+x %% 2 == 0  # TRUE for even elements
+x[x %% 2 == 0]  # even elements
+x[x %% 2 == 1]  # odd elements
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 4"}
+```{r}
+15:40
+seq(80, 60, by=-3)
+seq(14, 39, length.out=77)
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 5"}
+```{r}
+rep(c("placebo", "group 1", "group 2"), each=15)
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 6"}
+```{r}
+(k = seq(0, 40, by=2))
+k[-c(8, 9)]
+k[1:5]
+k[c(2, 5, 26)]
+k[k > 10]
+```
+
+Note that `k` has only 21 elements, so `k[26]` does not exist – R returns `NA` in this case.
+:::
+
+:::{.callout-note collapse="true" title="Exercise 7"}
+```{r}
+t = c(10, 20, NA, 30, 40)
+mean(t)
+mean(t, na.rm=TRUE)
+```
+
+If a vector contains missing values, the mean is also missing (because R cannot know the missing value). The argument `na.rm=TRUE` removes missing values before computing the mean.
+:::
+
+:::{.callout-note collapse="true" title="Exercise 8"}
+The variance is the square of the standard deviation:
+
+```{r}
+std = c(1, 2.22, 11.3, 7.8, 3.4, 6)
+std^2
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 9"}
+```{r}
+set.seed(1)
+(rolls = sample(1:6, 20, replace=TRUE))
+sum(rolls == 6)
+```
+
+Calling `set.seed()` with a fixed number guarantees that we get the same result every time. Note that we have to sample with replacement, because a die can show the same number multiple times.
+:::
+
+:::{.callout-note collapse="true" title="Exercise 10"}
+```{r}
+set.seed(1)
+(x = rnorm(15, mean=100, sd=15))
+sort(x, decreasing=TRUE)
+order(x, decreasing=TRUE)[1:3]
+```
+
+The first three elements of `order(x, decreasing=TRUE)` are the positions of the three largest numbers in `x`.
+:::
