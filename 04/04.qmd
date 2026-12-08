@@ -2,7 +2,7 @@
 title: "4 – Tables"
 subtitle: "Introduction to R"
 author: "Clemens Brunner"
-date: 2025-12-15
+date: 2026-12-21
 format:
   html:
     page-layout: full
@@ -329,13 +329,13 @@ As discussed previously, tibbles have a much nicer representation:
 If you want to view all (or any other number of) rows of a tibble, use `print()` with a suitable argument `n` (the number of displayed rows):
 
 ```r
-print(co2_tibble, n=Inf)  # n=Inf shows all rows
+print(airquality_tibble, n=Inf)  # n=Inf shows all rows
 ```
 
 As we have already discussed previously, `View()` creates a spreadsheet-like view of the data, which is useful for interactive exploration:
 
 ```r
-View(co2_tibble)  # opens a spreadsheet
+View(airquality_tibble)  # opens a spreadsheet
 ```
 
 
