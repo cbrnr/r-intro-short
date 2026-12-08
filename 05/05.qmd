@@ -2,7 +2,7 @@
 title: "5 – Importing data"
 subtitle: "Introduction to R"
 author: "Clemens Brunner"
-date: 2025-12-15
+date: 2026-12-22
 format:
   html:
     page-layout: full
