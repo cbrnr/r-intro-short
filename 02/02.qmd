@@ -34,19 +34,19 @@ We have already used the R console – that's where R is lurking in the backgrou
 
 ## Packages
 
-Packages extend the functionality of R, which ships only with a basic set of core features. As soon as you need to do something that is not included in base R, you will need to install a third-party package. Fortunately, this process is pretty straightforward. Almost all additional packages are available in the [Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/web/packages/). Exactly two steps are required to use a third-party package:
+Packages extend the functionality of R, which ships only with a basic set of core features. As soon as you need to do something that is not included in base R, you will need to install a third-party package. Fortunately, this process is pretty straightforward. Most additional packages are available in the [Comprehensive R Archive Network (CRAN)](https://cran.r-project.org/web/packages/) (other repositories such as [Bioconductor](https://www.bioconductor.org/) host more specialized packages, e.g., for bioinformatics). Exactly two steps are required to use a third-party package:
 
 1. Install the package (just once)
 2. Activate the package (before you can use it in the current R session)
 
-Before we discuss each step in detail, let's step back a bit. Sometimes it can be a challenge to find the right package to install. After all, if you don't know the package name, you cannot install it. Querying a search engine usually leads to the right package (for example, if you are looking for a package that provides linear mixed models, the search "R linear mixed models" lists the `lme4` package among the first results, which is probably the most popular R package for these specific models). In addition, the [CRAN Task Views](https://cran.r-project.org/web/views/) provide a nice overview of a broad range of topics with relevant R packages. Finally, AI assistants based on large language models (LLMs) such as ChatGPT or Claude are also very helpful for finding suitable packages – you can describe what you want to do in plain language and ask which packages are commonly used for this task. However, AI assistants occasionally suggest packages that are outdated or do not even exist, so always make sure to check that a recommended package is actually available on CRAN (and still maintained).
+Before we discuss each step in detail, let's step back a bit. Sometimes it can be a challenge to find the right package to install. After all, if you don't know the package name, you cannot install it. Querying a search engine usually leads to the right package (for example, if you are looking for a package that provides linear mixed models, the search "R linear mixed models" lists the `lme4` package among the first results, which is probably the most popular R package for these specific models). In addition, the [CRAN Task Views](https://cran.r-project.org/web/views/) provide a nice overview of a broad range of topics with relevant R packages. Finally, AI assistants based on large language models (LLMs) such as Claude, ChatGPT, or Gemini are also very helpful for finding suitable packages – you can describe what you want to do in plain language and ask which packages are commonly used for this task. However, AI assistants occasionally suggest packages that are outdated or do not even exist, so always make sure to check that a recommended package is actually available on CRAN (and still maintained).
 
 Let's now learn how to *install* an R package given that we know its name. After that, we will learn how to *activate* a package in the current R session.
 
 
 ### Package management in RStudio
 
-RStudio lists all installed packages in the *Packages* tab in the lower right region of the window. Each row contains the name, a short description, and the version of a package. In addition, there are also icons/links that let you browse the package website as well as uninstall the package if you don't need it anymore.
+RStudio lists all installed packages in the *Packages* tab in the lower right region of the window. Each row contains the name, a short description, and the version of a package. In addition, there are also icons that let you browse the package website, the CRAN package page, as well as uninstall the package if you don't need it anymore.
 
 Clicking on "Install" pops up a dialog window which lets you install a package from CRAN – all you need to do is enter the package name. Similarly, clicking on "Update" lets you update one or more (or even all) installed packages.
 
@@ -90,10 +90,10 @@ Throughout this course, we will use the packages `tibble`, `readr`, `readxl`, `h
 install.packages(c("tibble", "readr", "readxl", "haven", "dplyr", "tidyr", "ggplot2", "psych", "pastecs", "car", "nycflights13"))
 ```
 
-Many of these packages are part of the [Tidyverse](https://www.tidyverse.org/), a collection of packages for data science that share a common design philosophy. Instead of installing them individually, you could also install the meta-package `tidyverse`, which includes all core Tidyverse packages (but is much larger). In this course, we will install and activate only the packages we actually need.
+Many of these packages are part of the [Tidyverse](https://www.tidyverse.org/), a collection of packages for data science that share a common design philosophy. Instead of installing them individually, you could also install the meta-package `tidyverse`, which includes all core Tidyverse packages. In this course, we will install and activate only the packages we actually need.
 :::
 
-Finally, here's the most important command that you will use over and over in your code. Activating a package (e.g. `psych`) is as simple as running the following command:
+Finally, here's the most important command that you will use over and over in your code. Activating a package (e.g., `psych`) is as simple as running the following command:
 
 ```r
 library(psych)
@@ -126,7 +126,7 @@ If a script uses functions from packages, it is necessary to activate all corres
 Never include `install.packages("package")` in your script, because you do not want to install the package every time you run the script! Instead, manually install all required packages either in the Package tab in RStudio or from the console.
 :::
 
-One final note for Windows users: Make sure to select UTF-8 as the default encoding for scripts (macOS and Linux already use this encoding by default). Open the RStudio preferences, navigate to "Code" – "Saving", and select UTF-8 in the field "Default text encoding" (by clicking on "Change..."):
+One final note: scripts should be saved with UTF-8 encoding, so that special characters (such as German umlauts) are displayed correctly on all computers. Recent versions of R and RStudio use UTF-8 by default on all platforms, but it doesn't hurt to check this setting (especially on Windows). Open "Tools" – "Global Options", navigate to "Code" – "Saving", and make sure that UTF-8 is selected in the field "Default text encoding" (you can change it by clicking on "Change..."):
 
 ![](encoding.png)
 
@@ -208,7 +208,7 @@ We can assign values to variables with the assignment operator `=`, for example 
 In addition to `=`, R has another operator for assignment written as `<-`. Both operators are exactly the same, and I recommend using `=` because this makes your code easier to read. However, many people prefer `<-`, so you will likely see this operator in other people's code.
 :::
 
-Variable names are case-sensitive (so `n` is different from `N`). Names can contain letters, digits, underscores, and dots (most people avoid dots though).
+Variable names are case-sensitive (so `n` is different from `N`). Names can contain letters, digits, underscores, and dots (most people avoid dots though), but they must start with a letter (or a dot not followed by a digit), so names like `2x` or `_x` are not allowed.
 
 
 #### Functions
@@ -342,7 +342,7 @@ mean(trim=0.25, x=numbers)
 
 ### Tutorials and documentation
 
-- [learnr](https://rstudio.github.io/learnr/)
+- [learnr](https://rstudio.github.io/learnr/) (a package for creating interactive tutorials)
 - [RStudio Education](https://education.rstudio.com/learn/beginner/)
 - [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html)
 - [R Documentation](https://www.rdocumentation.org/)

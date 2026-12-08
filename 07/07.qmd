@@ -128,9 +128,9 @@ The `summary()` function provides a useful summary for each column of a data fra
 1. Minimum
 2. First quartile (25th percentile)
 3. Median (50th percentile)
-4. Third quartile (75th percentile)
-5. Maximum
-6. Arithmetic mean
+4. Arithmetic mean
+5. Third quartile (75th percentile)
+6. Maximum
 
 For factors, the summary includes the levels and the number of cases per level.
 

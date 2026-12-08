@@ -293,7 +293,7 @@ data.frame(matrix(1:10000, 100, 100))
 
 Another minor annoyance with data frames is that column types are only displayed when explicitly calling `str()` – they are not shown in the normal representation of the data frame.
 
-The `tibble` package addresses these (and other) issues by providing an "extended" data frame type – the so-called `tibble`. A tibble is a drop-in replacement for a data frame, which means that it can be used everywhere a data frame is expected (because it basically *is* a data frame with some special behavior).
+The `tibble` package addresses these (and other) issues by providing an "extended" data frame type – the so-called `tibble`. A tibble is a drop-in replacement for a data frame, which means that it can be used almost everywhere a data frame is expected (because it basically *is* a data frame with some special behavior).
 
 In contrast to data frames, tibbles are not part of base R, so we need to install and activate the `tibble` package:
 
@@ -332,7 +332,7 @@ We can convert any data frame to a tibble with `as_tibble()`:
 
 As discussed previously, tibbles have a much nicer representation:
 
-- Only the first 10 rows are shown.
+- Only the first 10 rows are shown (if the tibble has more than 20 rows).
 - Column data types are included in the output.
 - The dimensions are listed at the top of the table.
 

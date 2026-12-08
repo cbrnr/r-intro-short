@@ -292,7 +292,7 @@ ggplot(penguins, aes(x=bill_len, y=bill_dep)) +
     labs(x="Bill length (mm)", y="Bill depth (mm)", title="Penguins")
 ```
 
-To get a straight regression line, we need to specify `method="lm"` (for *linear model*). By default, `geom_smooth()` computes a non-parametric smoothed curve that follows the data points as closely as possible (but is not a straight line).
+To get a straight regression line, we need to specify `method="lm"` (for *linear model*). By default, `geom_smooth()` computes a flexible smoothed curve (using a method called LOESS, or GAM for 1000 or more data points), which can follow non-linear patterns in the data (but is not a straight line).
 
 :::{.callout-note}
 The gray band around the line represents the 95% confidence interval of the regression line. You can disable it with `se=FALSE`.
