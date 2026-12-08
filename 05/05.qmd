@@ -55,7 +55,7 @@ The key function in the `readr` package is `read_delim()`, which lets you adjust
 These "wrapper functions" are equivalent to calling `read_delim()` with specific arguments.
 :::
 
-As an example, let's look at a text file called [`survey.csv`](survey.csv), which contains (fictional) survey data from twelve university students: their name, birth date, study program, weekly study hours, nightly hours of sleep, cups of coffee per day, and a self-rated stress level (from 1 to 10). If you don't know how the data in a text file is actually formatted, you can view its contents in a separate window with the `file.show()` function (of course, you can also open the file with any text editor outside of R):
+As an example, let's look at a text file called [`survey.csv`](survey.csv), which contains (fictional) survey data from twelve university students: their name, birth date, study program, weekly study hours, nightly hours of sleep, cups of coffee per day, and a self-rated stress level (from 1 to 10). If you don't know how the data in a text file is actually formatted, you can view its contents directly in RStudio with the `file.show()` function (of course, you can also open the file with any text editor outside of R):
 
 ```r
 file.show("survey.csv")
