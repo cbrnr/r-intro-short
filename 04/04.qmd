@@ -226,14 +226,24 @@ df$new = NULL  # remove column "new"
 df
 ```
 
-:::{.callout-tip}
-We can also access individual columns as follows (note the double square brackets):
+Alternatively, we can access individual columns with double square brackets containing the column name in quotes:
 
 ```{r}
 df[["patient"]]
 df[["height"]]
 ```
-:::
+
+Both notations return the same vector, but there are two subtle differences:
+
+1. With `[[`, we can also use a variable that contains the column name (e.g., `col = "height"` followed by `df[[col]]`), which is not possible with `$`.
+2. For data frames, `$` performs *partial matching*, which means that you do not have to type the complete column name – the first few characters are sufficient if they uniquely identify a column. For example, `df$pat` silently returns the `patient` column. This might seem convenient, but it can lead to subtle bugs (for example, if you misspell a column name or if a column you expect does not exist). The `[[` notation always requires the exact column name.
+
+```{r}
+df$pat  # partial matching: returns the patient column
+df[["pat"]]  # no partial matching: returns NULL
+```
+
+Many people therefore prefer `[[` in scripts and packages. In this course, we will use `$` because it is shorter and easier to read – just be aware of these differences.
 
 If we would like to access a subset of the data frame consisting of arbitrary rows and columns, we use indexing within square brackets. Similar to matrices, we need to provide both row and column indexes (separated by a comma). Omitting the row or column index implies that all elements in that dimension are implicitly selected. The following examples show how to grab entire rows of a data frame:
 
@@ -375,3 +385,85 @@ View(airquality_tibble)  # opens a spreadsheet
    :::{.callout-tip}
    A comprehensive overview of data frame subsetting operations is available [here](https://cbrnr.github.io/blog/r-dataframe-subsetting/).
    :::
+
+
+## Solutions
+
+Try to solve the exercises on your own before you take a look at the solutions (click on an exercise to show its solution). Note that there are usually multiple ways to solve an exercise.
+
+:::{.callout-note collapse="true" title="Exercise 1"}
+```{r}
+u = 50:99
+v = 0:-49
+u = matrix(u, nrow=10)
+v = matrix(v, nrow=10)
+(r = cbind(u, v))
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 2"}
+```{r}
+dim(r)  # dimensions
+length(r)  # number of elements
+r[7, 9]  # row 7, column 9
+rowMeans(r)
+colMeans(r)
+mean(r[3:7, 4:6])
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 3"}
+```{r}
+(df = tibble(
+    name=c("Ben", "Emma", "Frank", "Mia", "Paul", "Hannah", "Lucas", "Sophia", "Jonathan", "Emily"),
+    gender=c("m", "f", "m", "f", "m", "f", "m", "f", "m", "f"),
+    age=c(23, 45, 67, 12, 34, 56, 78, 19, 41, 88)
+))
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 4"}
+```{r}
+(df_f = df[df$gender == "f",])
+(df_m = df[df$gender == "m",])
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 5"}
+```{r}
+df_f$name
+df_f[["name"]]
+df_f[, "name"]
+df_f[, 1]
+```
+
+Note that the last two variants return a tibble (with one column) instead of a vector, because `df_f` is a tibble (see Exercise 7).
+:::
+
+:::{.callout-note collapse="true" title="Exercise 6"}
+```{r}
+mtcars1 = mtcars[mtcars$mpg > 25,]
+nrow(mtcars)
+nrow(mtcars1)
+```
+:::
+
+:::{.callout-note collapse="true" title="Exercise 7"}
+```{r}
+air = as_tibble(airquality)
+
+# data frame
+class(airquality[, 1])
+class(airquality[, "Ozone"])
+class(airquality$Ozone)
+class(airquality[["Ozone"]])
+
+# tibble
+class(air[, 1])
+class(air[, "Ozone"])
+class(air$Ozone)
+class(air[["Ozone"]])
+```
+
+For data frames, all four variants return a vector. For tibbles, indexing with single square brackets `[` always returns a tibble, whereas `$` and `[[` return a vector. Tibbles are therefore more consistent: `[` always returns the same type as the original object, regardless of how many columns we select (for data frames, selecting a single column with `[` returns a vector, but selecting multiple columns returns a data frame).
+:::
