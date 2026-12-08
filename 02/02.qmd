@@ -22,10 +22,10 @@ theme:
 
 RStudio comprises four main regions in its main window (which can be customized in the settings):
 
-- The *Console* in the bottom left corner.
-- The *Editor* in the top left corner (only if you have opened one or more files).
-- The *Environment* and *History* tabs in the top right corner.
-- The *Files*, *Plots*, *Packages*, and *Help*  tabs in the lower right corner.
+1. The *Console* in the bottom left corner.
+2. The *Editor* in the top left corner (only if you have opened one or more files).
+3. The *Environment* and *History* tabs in the top right corner.
+4. The *Files*, *Plots*, *Packages*, and *Help*  tabs in the lower right corner.
 
 ![](rstudio.png)
 
@@ -39,7 +39,7 @@ Packages extend the functionality of R, which ships only with a basic set of cor
 1. Install the package (just once)
 2. Activate the package (before you can use it in the current R session)
 
-Before we discuss each step in detail, let's step back a bit. Sometimes it can be a challenge to find the right package to install. After all, if you don't know the package name, you cannot install it. Querying a search engine usually leads to the right package (for example, if you are looking for a package that provides linear mixed models, the search "R linear mixed models" lists the `lme4` package among the first results, which is probably the most popular R package for these specific models). In addition, the [CRAN Task Views](https://cran.r-project.org/web/views/) provide a nice overview of a broad range of topics with relevant R packages.
+Before we discuss each step in detail, let's step back a bit. Sometimes it can be a challenge to find the right package to install. After all, if you don't know the package name, you cannot install it. Querying a search engine usually leads to the right package (for example, if you are looking for a package that provides linear mixed models, the search "R linear mixed models" lists the `lme4` package among the first results, which is probably the most popular R package for these specific models). In addition, the [CRAN Task Views](https://cran.r-project.org/web/views/) provide a nice overview of a broad range of topics with relevant R packages. Finally, AI assistants based on large language models (LLMs) such as ChatGPT or Claude are also very helpful for finding suitable packages – you can describe what you want to do in plain language and ask which packages are commonly used for this task. However, AI assistants occasionally suggest packages that are outdated or do not even exist, so always make sure to check that a recommended package is actually available on CRAN (and still maintained).
 
 Let's now learn how to *install* an R package given that we know its name. After that, we will learn how to *activate* a package in the current R session.
 
